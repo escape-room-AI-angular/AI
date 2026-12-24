@@ -9,3 +9,5 @@ class RoomDraft(BaseModel):
     puzzleType: Literal["code", "switches"]
     html: str
     css: str
+
+    
