@@ -1,0 +1,39 @@
+<main class="login-page" dir="rtl">
+  <div class="beam beam-1"></div>
+  <div class="beam beam-2"></div>
+
+  <form class="login-card" [formGroup]="userLogIn" (ngSubmit)="login()">
+    <span class="badge"><i class="dot"></i> כניסה לצוללת</span>
+    <h1 class="title">התחברות</h1>
+
+    <div class="field">
+      <label for="username">שם משתמש</label>
+      <input id="username" formControlName="username" placeholder="Username"  autocomplete="off">
+
+      @if (userLogIn.get('username')?.invalid && (userLogIn.get('username')?.dirty || userLogIn.get('username')?.touched)) {
+        @if (userLogIn.get('username')?.hasError('required')) {
+          <p class="error">שם משתמש הוא שדה חובה</p>
+        }
+        @if (userLogIn.get('username')?.hasError('minlength')) {
+          <p class="error">שם המשתמש קצר מדי</p>
+        }
+      }
+    </div>
+
+    <div class="field">
+      <label for="password">סיסמה</label>
+      <input id="password" type="text" formControlName="password" placeholder="Password"
+  autocomplete="off" class="pw">
+      @if (userLogIn.get('password')?.invalid && (userLogIn.get('password')?.dirty || userLogIn.get('password')?.touched)) {
+        @if (userLogIn.get('password')?.hasError('required')) {
+          <p class="error">סיסמה היא שדה חובה</p>
+        }
+        @if (userLogIn.get('password')?.hasError('minlength')) {
+          <p class="error">סיסמה קצרה מדי</p>
+        }
+      }
+    </div>
+
+    <button class="submit-btn" type="submit">Login</button>
+  </form>
+</main>

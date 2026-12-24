@@ -1,0 +1,55 @@
+<div class="game">
+    <div class="wrap">
+        <nav class="top">
+            <div class="right">
+                <div class="o2" [class.low]="navService.progress() <= 20">
+                    <div class="row">
+                        <span class="tm">{{ navService.timeText() }}</span>
+                        <small>חמצן</small>
+                    </div>
+                    <div class="bar"><i [style.width.%]="navService.progress()"></i></div>
+                </div>
+
+                <button class="icon" type="button" (click)="exitGame()">
+                    יציאה: {{ loginService.deatalseUser()!.username }}
+                </button>
+
+                <button class="icon" type="button" (click)="sound()">
+                    צליל: {{ navService.soundOn() ? 'פועל' : 'כבוי' }}
+                </button>
+            </div>
+        </nav>
+
+        @if (!started()) {
+        <div class="stage">
+            <div class="intro">
+                <p>אתם מתעוררים על רצפה קרה ורטובה.</p>
+                <p>אזעקה מיללת, החדר רועד, ומשהו מטפטף בחושך.</p>
+                <p>אתם בתוך צוללת, והיא לא זזה.</p>
+                <button class="btn" type="button" (click)="toStart()">להדליק את הפנס</button>
+            </div>
+        </div>
+        } @else {
+        <app-room-component (roomSolved)="onRoomSolved()"></app-room-component>
+        }
+    </div>
+</div>
+
+<!-- מעבר בין חדרים -->
+<div class="air" [class.on]="transition()">
+    <div class="p l"></div>
+    <div class="p r"></div>
+    <div class="alarm"></div>
+    <div class="seam"></div>
+    <i class="leak a"></i><i class="leak b"></i><i class="leak c"></i>
+    <i class="puff p1"></i><i class="puff p2"></i><i class="puff p3"></i>
+    <i class="beacon bl"></i><i class="beacon br"></i>
+    <div class="wheel"></div>
+    <div class="vig"></div>
+    <div class="t">
+        <small>חדר {{ roomService.roomNumber() }} מתוך 4</small>
+        <b>{{ roomService.currentRoom().name }}</b>
+        <div class="pr"><i></i></div>
+        <em>מאזנים לחץ</em>
+    </div>
+</div>

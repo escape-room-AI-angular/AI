@@ -1,0 +1,463 @@
+/* מספרים שסופרים (שמות ייחודיים, כי הגדרה כזו חלה על כל האתר) */
+@property --win-o2    { syntax: '<integer>'; inherits: true; initial-value: 0; }
+@property --win-depth { syntax: '<integer>'; inherits: true; initial-value: 0; }
+@property --win-m     { syntax: '<integer>'; inherits: true; initial-value: 0; }
+@property --win-s     { syntax: '<integer>'; inherits: true; initial-value: 0; }
+
+:host { display: block; }
+
+/* ציר הזמן (שניות):
+   0    – 3.6  מסך מערכת החיים: החמצן מתמלא, העומק יורד, הדופק מתחזק
+   3.6  – 4.8  הפתח נפתח ואור לבן פורץ פנימה
+   4.8  – 7    התוצאה נחשפת
+   7.4         הכפתור מופיע */
+
+.win {
+  --cyan: #3fe0d0;
+  --cyan-soft: #9ff5ea;
+  --gold: #ffc65a;
+  --orange: #f0a035;
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+  direction: rtl;
+  font-family: 'Heebo', sans-serif;
+  color: #fff;
+  background: #02090b;
+  animation: boot .7s both, quake .6s 3.6s both, dawn 2s 4.4s ease-out forwards;
+}
+@keyframes boot {
+  0%   { opacity: 0; }
+  15%  { opacity: 1; }
+  28%  { opacity: .4; }
+  42%  { opacity: 1; }
+  55%  { opacity: .7; }
+  100% { opacity: 1; }
+}
+@keyframes quake {
+  15% { transform: translate(-7px, 5px); }
+  35% { transform: translate(8px, -5px); }
+  55% { transform: translate(-5px, -4px); }
+  75% { transform: translate(3px, 3px); }
+  100% { transform: none; }
+}
+/* אחרי שהפתח נפתח הרקע מתבהר לטורקיז עמוק */
+@keyframes dawn {
+  to { background: radial-gradient(ellipse 90% 70% at 50% 0%, #0f4a50 0%, #072226 45%, #02090b 100%); }
+}
+
+/* קווי סריקה של מסך */
+.win::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .25) 0 1px, transparent 1px 3px);
+  animation: scanFade 1.5s 4.6s forwards;
+}
+@keyframes scanFade { to { opacity: .35; } }
+
+/* זוהר טורקיז רגוע בשולי המסך */
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(40, 220, 200, .45) 100%);
+  animation: breathe 2.4s ease-in-out infinite alternate;
+}
+@keyframes breathe { from { opacity: .3; } to { opacity: .9; } }
+
+/* רעש סטטי שנעלם כשהמערכת מתייצבת */
+.noise {
+  position: absolute;
+  inset: -20px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: .12;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+  animation: noise .45s steps(4) infinite, noiseOut 1s 4s forwards;
+}
+@keyframes noise {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-30px, 12px); }
+  50%  { transform: translate(18px, -22px); }
+  75%  { transform: translate(-12px, -10px); }
+  100% { transform: translate(24px, 18px); }
+}
+@keyframes noiseOut { to { opacity: .03; } }
+
+/* ---------- חלק 1: מסך מערכת החיים ---------- */
+.hud {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 30px;
+  padding: 24px;
+  text-align: center;
+  animation: hudOut .6s 3.8s ease-in forwards;
+}
+@keyframes hudOut {
+  to { opacity: 0; transform: scale(1.15); filter: blur(12px) brightness(2); visibility: hidden; }
+}
+
+/* פס הצלחה */
+.ok-strip {
+  width: min(92vw, 760px);
+  padding: 8px;
+  background: repeating-linear-gradient(-45deg, var(--cyan) 0 18px, #062022 18px 36px);
+  background-size: 51px 51px;
+  animation: stripes 1s linear infinite;
+}
+@keyframes stripes { to { background-position: 51px 0; } }
+.ok-strip span {
+  display: inline-block;
+  padding: 4px 22px;
+  background: #062022;
+  color: var(--cyan-soft);
+  font-size: clamp(18px, 3vw, 26px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  animation: blink .7s steps(2) infinite;
+}
+@keyframes blink { 50% { opacity: .25; } }
+
+.panels {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 5vw, 56px);
+  flex-wrap: wrap;
+}
+
+/* חוגת החמצן שמתמלאת */
+.dial {
+  position: relative;
+  width: min(48vw, 250px);
+  aspect-ratio: 1;
+}
+.dial svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.dial circle { fill: none; stroke-width: 14; }
+.dial .track { stroke: #0b2f30; }
+.dial .arc {
+  stroke: var(--cyan);
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  filter: drop-shadow(0 0 8px var(--cyan));
+  animation: refill 3s .3s cubic-bezier(.4, 0, .2, 1) both;
+}
+@keyframes refill { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+.dial-text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 2px;
+}
+.dial-text small, .depth-box small { font-size: 16px; letter-spacing: 3px; color: var(--cyan-soft); }
+.o2, .depth {
+  font-family: 'Courier New', monospace;
+  font-size: clamp(40px, 8vw, 58px);
+  font-weight: 700;
+  color: var(--cyan);
+  text-shadow: 0 0 18px rgba(63, 224, 208, .8);
+}
+.o2 { counter-reset: o var(--win-o2); animation: o2 3s .3s cubic-bezier(.4, 0, .2, 1) both; }
+.o2::after { content: counter(o) "%"; }
+@keyframes o2 { from { --win-o2: 0; } to { --win-o2: 100; } }
+
+.depth-box {
+  display: grid;
+  gap: 6px;
+  padding: 18px 30px;
+  border: 2px solid #124245;
+  border-radius: 14px;
+  background: rgba(4, 30, 32, .6);
+}
+.depth { counter-reset: d var(--win-depth); animation: depth 3s .3s cubic-bezier(.4, 0, .2, 1) both; }
+.depth::after { content: counter(d) " מ׳"; }
+@keyframes depth { from { --win-depth: 90; } to { --win-depth: 0; } }
+.depth-bar {
+  height: 4px;
+  border-radius: 4px;
+  background: #0b2f30;
+  overflow: hidden;
+}
+.depth-bar span {
+  display: block;
+  height: 100%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+  transform-origin: right;
+  animation: fill 3s .3s cubic-bezier(.4, 0, .2, 1) both;
+}
+@keyframes fill { from { transform: scaleX(0); } }
+
+/* אק"ג שהולך ומתחזק */
+.ecg { width: min(92vw, 1000px); height: 120px; overflow: visible; }
+.ecg path {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  filter: drop-shadow(0 0 8px var(--cyan));
+  vector-effect: non-scaling-stroke;
+  animation: draw 3.1s .3s linear both;
+}
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* ---------- הפתח נפתח ---------- */
+.hatch {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  display: flex;
+  visibility: hidden;
+  animation: show 0s 3.6s forwards;
+}
+@keyframes show { to { visibility: visible; } }
+.door {
+  flex: 1;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 60px, rgba(0, 0, 0, .35) 60px 62px),
+    linear-gradient(180deg, #4a565b, #262e31);
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, .7);
+}
+.door.left  { border-left: 3px solid var(--gold); animation: openL 1s 3.9s cubic-bezier(.7, 0, .2, 1) forwards; }
+.door.right { border-right: 3px solid var(--gold); animation: openR 1s 3.9s cubic-bezier(.7, 0, .2, 1) forwards; }
+@keyframes openL { to { transform: translateX(105%); } }
+@keyframes openR { to { transform: translateX(-105%); } }
+
+/* אור לבן-זהוב שפורץ מהפתח */
+.burst {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  background: radial-gradient(ellipse 30% 90% at 50% 50%, #fff 0%, #fff3d0 40%, rgba(255, 198, 90, .5) 70%, transparent 100%);
+  opacity: 0;
+  animation: burst 1.6s 3.95s ease-out forwards;
+}
+@keyframes burst {
+  0%   { opacity: 0; transform: scaleX(.05); }
+  25%  { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(3); }
+}
+
+/* קרני אור מלמעלה */
+.rays {
+  position: absolute;
+  inset: -20% -20% 20%;
+  z-index: 3;
+  pointer-events: none;
+  background: repeating-conic-gradient(from -30deg at 50% -10%,
+    rgba(160, 245, 235, .16) 0 3deg, transparent 3deg 10deg);
+  -webkit-mask-image: linear-gradient(#000 10%, transparent 85%);
+          mask-image: linear-gradient(#000 10%, transparent 85%);
+  mix-blend-mode: screen;
+  transform-origin: 50% -10%;
+  opacity: 0;
+  animation: raysIn 2s 4.6s forwards, sway 8s 4.6s ease-in-out infinite alternate;
+}
+@keyframes raysIn { to { opacity: 1; } }
+@keyframes sway { from { rotate: -5deg; } to { rotate: 5deg; } }
+
+/* ניצוצות זהובים שעולים */
+.sparks { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.sparks i {
+  position: absolute;
+  bottom: -10px;
+  left: calc(mod(var(--i) * 37, 100) * 1%);
+  width: calc(3px + mod(var(--i), 3) * 2px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px 2px rgba(255, 198, 90, .8);
+  opacity: 0;
+  animation: sparkUp calc(4s + mod(var(--i), 5) * .6s) calc(4.8s + mod(var(--i) * 7, 12) * .25s) ease-out infinite;
+}
+.sparks i:nth-child(3n) { background: var(--cyan-soft); box-shadow: 0 0 10px 2px rgba(63, 224, 208, .8); }
+@keyframes sparkUp {
+  0%   { transform: translate(0, 0) scale(.6); opacity: 0; }
+  15%  { opacity: 1; }
+  100% { transform: translate(calc((mod(var(--i), 5) - 2) * 18px), -95vh) scale(1.2); opacity: 0; }
+}
+
+/* ---------- חלק 2: התוצאה ---------- */
+.result {
+  position: relative;
+  z-index: 7;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 40px 20px 18vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  text-align: center;
+}
+
+.tag {
+  font-family: 'Courier New', monospace;
+  font-size: 18px;
+  letter-spacing: 6px;
+  color: var(--cyan);
+  text-shadow: 0 0 12px rgba(63, 224, 208, .7);
+  opacity: 0;
+  animation: rise .5s 4.9s ease-out both;
+}
+
+.title {
+  position: relative;
+  margin: 0;
+  font-size: clamp(52px, 10.5vw, 128px);
+  font-weight: 900;
+  line-height: 1.05;
+  color: #fff;
+  text-shadow: 0 0 34px rgba(255, 198, 90, .5);
+  opacity: 0;
+  animation: slam .9s 5s cubic-bezier(.2, .9, .2, 1) both;
+}
+/* ברק זהב שעובר על הכותרת */
+.title::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  background: linear-gradient(100deg, transparent 35%, rgba(255, 236, 180, .95) 50%, transparent 65%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+          background-clip: text;
+  animation: shine 3.2s 6.2s ease-in-out infinite;
+}
+@keyframes slam {
+  0%   { opacity: 0; transform: scale(1.7); filter: blur(24px); }
+  60%  { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes shine {
+  0%   { background-position: 130% 0; }
+  55%, 100% { background-position: -30% 0; }
+}
+
+.sub {
+  margin: 0;
+  max-width: 640px;
+  font-size: clamp(18px, 2.2vw, 24px);
+  line-height: 1.7;
+  color: #cfeeea;
+  opacity: 0;
+  animation: rise .8s 5.8s ease-out both;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.stat {
+  min-width: 150px;
+  padding: 14px 26px;
+  border-radius: 14px;
+  background: rgba(4, 30, 32, .7);
+  border: 1px solid rgba(63, 224, 208, .45);
+  box-shadow: 0 0 30px rgba(63, 224, 208, .15), inset 0 0 20px rgba(63, 224, 208, .07);
+  opacity: 0;
+  animation: rise .7s ease-out both;
+}
+.stat:nth-child(1) { animation-delay: 6.2s; }
+.stat:nth-child(2) { animation-delay: 6.4s; }
+.stat:nth-child(3) { animation-delay: 6.6s; }
+.stat span { display: block; font-size: 14px; color: var(--cyan-soft); }
+.stat b {
+  font-size: 30px;
+  font-weight: 900;
+  font-family: 'Courier New', monospace;
+  font-variant-numeric: tabular-nums;
+}
+.stat .full { color: var(--cyan); text-shadow: 0 0 12px rgba(63, 224, 208, .7); }
+
+/* הזמן סופר מ-0 עד הזמן האמיתי */
+.time {
+  counter-reset: m var(--win-m) s var(--win-s);
+  animation: count 1.6s 6.2s ease-out both;
+}
+.time::after { content: counter(m, decimal-leading-zero) ":" counter(s, decimal-leading-zero); }
+@keyframes count { from { --win-m: 0; --win-s: 0; } }
+
+/* הכפתור: מופיע רק אחרי שכל השאר על המסך */
+.btn {
+  margin-top: 6px;
+  padding: 16px 48px;
+  border: none;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 800;
+  color: #2a1405;
+  cursor: pointer;
+  background: linear-gradient(90deg, var(--gold), var(--orange));
+  box-shadow: 0 10px 34px rgba(240, 160, 53, .45);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  animation: btnIn .7s 7.4s ease-out forwards, btnGlow 2.4s 8.2s ease-in-out infinite;
+  transition: transform .15s, filter .2s;
+}
+.btn:hover { transform: translateY(-3px) scale(1.04); filter: brightness(1.1); }
+.btn:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+@keyframes btnIn {
+  from { opacity: 0; visibility: visible; pointer-events: auto; transform: translateY(22px); }
+  to   { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+}
+@keyframes btnGlow { 50% { box-shadow: 0 10px 50px rgba(255, 198, 90, .75); } }
+
+/* דופק חי בתחתית: נכתב שוב ושוב */
+.heartbeat {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 7vh;
+  width: 100%;
+  height: 60px;
+  overflow: visible;
+  opacity: 0;
+  animation: rise .8s 7.6s ease-out forwards;
+}
+.heartbeat path {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.heartbeat .base { opacity: .25; }
+/* קטע בהיר שרץ לאורך הקו, כמו במוניטור */
+.heartbeat .pulse {
+  stroke-width: 3;
+  stroke-dasharray: .18 .82;
+  filter: drop-shadow(0 0 8px var(--cyan));
+  animation: beat 2s 7.6s linear infinite;
+}
+@keyframes beat { from { stroke-dashoffset: .18; } to { stroke-dashoffset: -.82; } }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .win, .hud, .arc, .ecg path, .door, .burst { animation-duration: .01s !important; animation-delay: 0s !important; }
+}

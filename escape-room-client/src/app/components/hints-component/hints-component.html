@@ -1,0 +1,10 @@
+<div class="card">
+  <h4>רמזים</h4>
+  @if (hints.length > 0) {
+    @for (hint of hints; track $index) {
+      <div class="hint">{{ hint }}</div>
+    }
+  } @else {
+    <div class="mute">אם נתקעתם, אפשר לבקש רמז.</div>
+  }
+</div>

@@ -1,0 +1,358 @@
+/* מספרים שיורדים לאפס (שמות ייחודיים, כי הגדרה כזו חלה על כל האתר) */
+@property --fail-o2 { syntax: '<integer>'; inherits: true; initial-value: 0; }
+@property --fail-bpm { syntax: '<integer>'; inherits: true; initial-value: 0; }
+
+:host { display: block; }
+
+.fail {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+  direction: rtl;
+  font-family: 'Heebo', sans-serif;
+  color: #fff;
+  background: #040203;
+  animation: boot .7s both, quake .7s 3.5s both;
+}
+@keyframes boot {
+  0%   { opacity: 0; }
+  15%  { opacity: 1; }
+  28%  { opacity: .35; }
+  42%  { opacity: 1; }
+  55%  { opacity: .65; }
+  100% { opacity: 1; }
+}
+@keyframes quake {
+  10% { transform: translate(-9px, 6px); }
+  25% { transform: translate(10px, -7px); }
+  40% { transform: translate(-7px, -5px); }
+  55% { transform: translate(6px, 6px); }
+  75% { transform: translate(-3px, 2px); }
+  100% { transform: none; }
+}
+
+/* קווי סריקה של מסך ישן */
+.fail::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .28) 0 1px, transparent 1px 3px);
+}
+
+/* אור אזעקה אדום בשולי המסך */
+.alarm {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(ellipse at 50% 50%, transparent 38%, rgba(255, 30, 20, .6) 100%);
+  animation: alarm 1.1s ease-in-out infinite alternate;
+}
+@keyframes alarm { from { opacity: .25; } to { opacity: 1; } }
+
+/* רעש סטטי */
+.noise {
+  position: absolute;
+  inset: -20px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: .14;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+  animation: noise .45s steps(4) infinite;
+}
+@keyframes noise {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-30px, 12px); }
+  50%  { transform: translate(18px, -22px); }
+  75%  { transform: translate(-12px, -10px); }
+  100% { transform: translate(24px, 18px); }
+}
+
+/* ---------- חלק 1: מסך מערכת החיים ---------- */
+.hud {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 30px;
+  padding: 24px;
+  text-align: center;
+  animation: crtoff .9s 3.6s cubic-bezier(.7, 0, .3, 1) forwards;
+}
+/* כיבוי כמו טלוויזיה ישנה: קו, נקודה, כלום */
+@keyframes crtoff {
+  0%   { transform: none; filter: brightness(1); opacity: 1; }
+  45%  { transform: scale(1, .012); filter: brightness(4); opacity: 1; }
+  80%  { transform: scale(.02, .012); filter: brightness(7); opacity: 1; }
+  100% { transform: scale(0); filter: brightness(0); opacity: 0; visibility: hidden; }
+}
+
+/* פס אזהרה */
+.warn {
+  width: min(92vw, 760px);
+  padding: 8px;
+  background: repeating-linear-gradient(-45deg, #e8b400 0 18px, #111 18px 36px);
+  background-size: 51px 51px;
+  animation: stripes 1s linear infinite;
+}
+@keyframes stripes { to { background-position: 51px 0; } }
+.warn span {
+  display: inline-block;
+  padding: 4px 22px;
+  background: #111;
+  color: #ffcf33;
+  font-size: clamp(18px, 3vw, 26px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  animation: blinkw .7s steps(2) infinite;
+}
+@keyframes blinkw { 50% { opacity: .2; } }
+
+.panels {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 5vw, 56px);
+  flex-wrap: wrap;
+}
+
+/* חוגת החמצן */
+.dial {
+  position: relative;
+  width: min(48vw, 250px);
+  aspect-ratio: 1;
+}
+.dial svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.dial circle { fill: none; stroke-width: 14; }
+.dial .track { stroke: #3a0d0d; }
+.dial .arc {
+  stroke: #ff3b2f;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  filter: drop-shadow(0 0 8px #ff3b2f);
+  animation: drain 3s .3s cubic-bezier(.4, 0, .6, 1) both;
+}
+@keyframes drain { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 1; } }
+
+.dial-text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 2px;
+}
+.dial-text small, .bpm-box small { font-size: 16px; letter-spacing: 3px; color: #ff9a90; }
+.o2, .bpm {
+  font-family: 'Courier New', monospace;
+  font-size: clamp(40px, 8vw, 58px);
+  font-weight: 700;
+  color: #ff5a4d;
+  text-shadow: 0 0 18px rgba(255, 60, 50, .8);
+}
+.o2 { counter-reset: o var(--fail-o2); animation: o2 3s .3s linear both; }
+.o2::after { content: counter(o) "%"; }
+@keyframes o2 { from { --fail-o2: 100; } to { --fail-o2: 0; } }
+
+.bpm-box {
+  display: grid;
+  gap: 4px;
+  padding: 18px 30px;
+  border: 2px solid #5a1a1a;
+  border-radius: 14px;
+  background: rgba(40, 6, 6, .55);
+}
+.bpm { counter-reset: b var(--fail-bpm); animation: bpm 3s .3s linear both; }
+.bpm::after { content: counter(b); }
+@keyframes bpm { from { --fail-bpm: 74; } to { --fail-bpm: 0; } }
+
+/* אק"ג שנגמר בקו שטוח */
+.ecg { width: min(92vw, 1000px); height: 120px; overflow: visible; }
+.ecg path {
+  fill: none;
+  stroke: #ff4a3d;
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  filter: drop-shadow(0 0 8px #ff3b2f);
+  vector-effect: non-scaling-stroke;
+  animation: draw 3.1s .3s linear both;
+}
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* ---------- סדקים ---------- */
+.cracks {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, .5));
+}
+.cracks path {
+  fill: none;
+  stroke: rgba(255, 255, 255, .6);
+  stroke-width: 2;
+  stroke-linejoin: bevel;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  vector-effect: non-scaling-stroke;
+  animation: crack .55s 3.5s cubic-bezier(.2, .9, .3, 1) forwards;
+}
+.cracks path:nth-child(2) { animation-delay: 3.55s; }
+.cracks path:nth-child(3) { animation-delay: 3.85s; }
+.cracks path:nth-child(4) { animation-delay: 3.9s; }
+.cracks path:nth-child(5) { animation-delay: 3.7s; }
+@keyframes crack { to { stroke-dashoffset: 0; } }
+
+/* ---------- חלק 2: התוצאה ---------- */
+.result {
+  position: relative;
+  z-index: 7;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 40px 20px 18vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  text-align: center;
+}
+
+.tag {
+  font-family: 'Courier New', monospace;
+  font-size: 18px;
+  letter-spacing: 6px;
+  color: #ff5a4d;
+  opacity: 0;
+  animation: rise .5s 4.8s ease-out both, blinkw 1.1s 5.3s steps(2) infinite;
+}
+
+.title {
+  position: relative;
+  margin: 0;
+  font-size: clamp(56px, 12vw, 136px);
+  font-weight: 900;
+  line-height: 1.05;
+  color: #fff;
+  text-shadow: 0 0 40px rgba(255, 40, 30, .75);
+  opacity: 0;
+  animation: slam .8s 4.9s cubic-bezier(.2, .9, .2, 1) both;
+}
+.title::before, .title::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.title::before { color: #ff2a1f; animation: g1 2.6s 5.8s infinite; }
+.title::after  { color: #18e0ff; animation: g2 2.6s 5.8s infinite; }
+@keyframes slam {
+  0%   { opacity: 0; transform: scale(1.7); filter: blur(24px); }
+  60%  { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes g1 {
+  0%, 88%, 100% { opacity: 0; transform: none; }
+  90% { opacity: 1; transform: translate(-8px, 0); clip-path: inset(8% 0 58% 0); }
+  93% { opacity: 1; transform: translate(6px, 0);  clip-path: inset(62% 0 6% 0); }
+  96% { opacity: 1; transform: translate(-4px, 0); clip-path: inset(32% 0 38% 0); }
+}
+@keyframes g2 {
+  0%, 89%, 100% { opacity: 0; transform: none; }
+  91% { opacity: 1; transform: translate(8px, 0);  clip-path: inset(48% 0 24% 0); }
+  94% { opacity: 1; transform: translate(-6px, 0); clip-path: inset(12% 0 66% 0); }
+  97% { opacity: 1; transform: translate(4px, 0);  clip-path: inset(70% 0 4% 0); }
+}
+
+.sub {
+  margin: 0;
+  max-width: 520px;
+  font-size: clamp(18px, 2.2vw, 24px);
+  line-height: 1.7;
+  color: #e7c9c6;
+  opacity: 0;
+  animation: rise .8s 5.7s ease-out both;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.stat {
+  min-width: 150px;
+  padding: 14px 26px;
+  border-radius: 14px;
+  background: rgba(34, 5, 5, .75);
+  border: 1px solid rgba(255, 70, 55, .45);
+  box-shadow: 0 0 30px rgba(255, 40, 30, .18), inset 0 0 20px rgba(255, 40, 30, .08);
+  opacity: 0;
+  animation: rise .7s ease-out both, flick 4s 7s infinite;
+}
+.stat:nth-child(1) { animation-delay: 6.1s, 7s; }
+.stat:nth-child(2) { animation-delay: 6.3s, 7.6s; }
+.stat:nth-child(3) { animation-delay: 6.5s, 8.2s; }
+.stat span { display: block; font-size: 14px; color: #f0a9a2; }
+.stat b {
+  font-size: 30px;
+  font-weight: 900;
+  font-family: 'Courier New', monospace;
+  font-variant-numeric: tabular-nums;
+}
+.stat .zero { color: #ff5a4d; }
+@keyframes flick {
+  0%, 92%, 100% { opacity: 1; }
+  94% { opacity: .35; }
+  96% { opacity: 1; }
+  98% { opacity: .55; }
+}
+
+.btn {
+  margin-top: 6px;
+  padding: 16px 48px;
+  border: none;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(90deg, #ff4d3d, #b3261e);
+  box-shadow: 0 10px 34px rgba(255, 60, 50, .45);
+  opacity: 0;
+  animation: rise .7s 6.9s ease-out both;
+  transition: transform .15s, filter .2s;
+}
+.btn:hover { transform: translateY(-3px) scale(1.04); filter: brightness(1.15); }
+
+/* קו דופק שטוח בתחתית */
+.flatline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9vh;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff3b2f 30%, #ff3b2f 70%, transparent);
+  box-shadow: 0 0 14px #ff3b2f;
+  opacity: 0;
+  animation: rise .8s 7.2s ease-out both, pulse 2.2s 8s ease-in-out infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fail, .hud, .arc, .ecg path, .cracks path { animation-duration: .01s !important; animation-delay: 0s !important; }
+}

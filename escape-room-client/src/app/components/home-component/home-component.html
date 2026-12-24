@@ -1,0 +1,586 @@
+<section class="home" dir="rtl">
+
+  <!-- גופן Heebo (נטען מגוגל) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap">
+
+  <!-- שכבת הרקע: הים, הצוללת והאווירה -->
+  <div class="bg-layer">
+    <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bgG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0f4a57" />
+          <stop offset=".28" stop-color="#0a303b" />
+          <stop offset=".6" stop-color="#05191f" />
+          <stop offset="1" stop-color="#010709" />
+        </linearGradient>
+        <linearGradient id="rg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#bfeef2" stop-opacity=".34" />
+          <stop offset="1" stop-color="#bfeef2" stop-opacity="0" />
+        </linearGradient>
+        <radialGradient id="lureG">
+          <stop offset="0" stop-color="#e9ffb8" />
+          <stop offset=".35" stop-color="#9dff7a" stop-opacity=".55" />
+          <stop offset="1" stop-color="#9dff7a" stop-opacity="0" />
+        </radialGradient>
+        <filter id="glowS" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="6" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <g id="fishG">
+          <ellipse rx="16" ry="7" />
+          <polygon points="-14,0 -30,-9 -30,9" />
+        </g>
+      </defs>
+
+      <rect class="bg" x="-40" y="-40" width="1680" height="980" />
+      <polygon class="ray r1" points="-60,-20 10,-20 310,920 30,920" />
+      <polygon class="ray r2" points="280,-20 390,-20 690,920 370,920" />
+      <polygon class="ray r3" points="620,-20 770,-20 1070,920 710,920" />
+      <polygon class="ray r4" points="960,-20 1030,-20 1330,920 1050,920" />
+      <polygon class="ray r5" points="1300,-20 1410,-20 1710,920 1390,920" />
+
+      <!-- היצור שמסתובב בחושך -->
+      <g class="leviathan">
+        <g transform="translate(0 300) scale(1.25)">
+          <path class="beast"
+            d="M0,0 C60,-44 200,-76 380,-54 C520,-40 640,-10 770,20 C706,28 646,24 596,40 C646,66 706,98 790,130 C646,112 540,76 420,62 C240,76 90,54 0,0 Z" />
+          <circle class="eyeL" cx="26" cy="-10" r="3.4" />
+          <circle class="eyeL" cx="48" cy="-17" r="3.4" />
+        </g>
+      </g>
+
+      <path class="hills"
+        d="M-40,660 L120,590 L250,640 L420,540 L560,630 L740,560 L910,650 L1090,570 L1250,640 L1410,560 L1640,630 L1640,940 L-40,940Z" />
+      <g class="wreck" transform="rotate(-8 1330 790)">
+        <path d="M1170,780 L1450,758 L1510,800 L1430,842 L1200,842Z" />
+        <rect x="1240" y="660" width="5" height="110" />
+        <rect x="1330" y="630" width="5" height="130" />
+        <rect x="1236" y="700" width="110" height="4" />
+        <path d="M1380,760 L1400,700 L1412,762Z" />
+      </g>
+      <path class="sand1"
+        d="M-40,740 C200,680 360,760 560,720 C800,670 960,760 1200,720 C1400,690 1500,740 1640,720 L1640,940 L-40,940Z" />
+
+      <!-- אור קטן בחושך -->
+      <g class="angler" transform="translate(1180 640)">
+        <path class="stalk" d="M0,0 C20,-30 50,-44 74,-30" />
+        <circle class="lure" cx="74" cy="-30" r="14" />
+        <circle cx="74" cy="-30" r="3.2" fill="#f4ffd2" />
+      </g>
+
+      <g transform="translate(0 250)">
+        <g class="fs s1">
+          <g>
+            <use class="fish" href="#fishG" transform="translate(0 -26) scale(0.8)" style="animation-delay:-0.0s" />
+            <use class="fish" href="#fishG" transform="translate(48 -8) scale(1.04)" style="animation-delay:-0.5s" />
+            <use class="fish" href="#fishG" transform="translate(96 10) scale(1.28)" style="animation-delay:-0.9s" />
+            <use class="fish" href="#fishG" transform="translate(108 28) scale(0.92)" style="animation-delay:-1.4s" />
+            <use class="fish" href="#fishG" transform="translate(156 -26) scale(1.16)" style="animation-delay:-1.8s" />
+            <use class="fish" href="#fishG" transform="translate(204 -8) scale(0.8)" style="animation-delay:-2.2s" />
+          </g>
+        </g>
+      </g>
+      <g transform="translate(0 520)">
+        <g class="fs s2">
+          <g transform="scale(-1 1)">
+            <use class="fish" href="#fishG" transform="translate(0 -26) scale(0.8)" style="animation-delay:-0.0s" />
+            <use class="fish" href="#fishG" transform="translate(48 -8) scale(1.04)" style="animation-delay:-0.5s" />
+            <use class="fish" href="#fishG" transform="translate(96 10) scale(1.28)" style="animation-delay:-0.9s" />
+            <use class="fish" href="#fishG" transform="translate(108 28) scale(0.92)" style="animation-delay:-1.4s" />
+            <use class="fish" href="#fishG" transform="translate(156 -26) scale(1.16)" style="animation-delay:-1.8s" />
+            <use class="fish" href="#fishG" transform="translate(204 -8) scale(0.8)" style="animation-delay:-2.2s" />
+          </g>
+        </g>
+      </g>
+      <g transform="translate(900 690) scale(1.05)">
+        <g class="jel j1">
+          <g class="jb">
+            <path class="body" d="M-36,0 C-36,-44 36,-44 36,0 C24,9 12,3 0,9 C-12,3 -24,9 -36,0Z" />
+            <path class="sh" d="M-20,-4 C-18,-26 18,-26 20,-4" />
+            <path class="tn" style="animation-delay:-0.5s" d="M-22,6 q7,18 0,36 t0,36 t0,40" />
+            <path class="tn" style="animation-delay:-0.9s" d="M-11,6 q7,18 0,36 t0,36 t0,40" />
+            <path class="tn" style="animation-delay:-1.4s" d="M0,6 q7,18 0,36 t0,36 t0,40" />
+            <path class="tn" style="animation-delay:-1.8s" d="M11,6 q7,18 0,36 t0,36 t0,40" />
+            <path class="tn" style="animation-delay:-2.2s" d="M22,6 q7,18 0,36 t0,36 t0,40" />
+          </g>
+        </g>
+      </g>
+      <g transform="translate(300 160) scale(0.8)">
+        <g class="jel j2">
+          <g class="jb">
+            <path class="body" d="M-36,0 C-36,-44 36,-44 36,0 C24,9 12,3 0,9 C-12,3 -24,9 -36,0Z" />
+            <path class="sh" d="M-20,-4 C-18,-26 18,-26 20,-4" />
+            <path class="tn" style="animation-delay:-0.5s" d="M-22,6 q7,18 0,36 t0,36 t0,40" />
+            <path class="tn" style="animation-delay:-0.9s" d="M-11,6 q7,18 0,36 t0,36 t0,40" />
+            <path class="tn" style="animation-delay:-1.4s" d="M0,6 q7,18 0,36 t0,36 t0,40" />
+            <path class="tn" style="animation-delay:-1.8s" d="M11,6 q7,18 0,36 t0,36 t0,40" />
+            <path class="tn" style="animation-delay:-2.2s" d="M22,6 q7,18 0,36 t0,36 t0,40" />
+          </g>
+        </g>
+      </g>
+      <g transform="translate(90 640) scale(0.65)">
+        <g class="jel j3">
+          <g class="jb">
+            <path class="body" d="M-36,0 C-36,-44 36,-44 36,0 C24,9 12,3 0,9 C-12,3 -24,9 -36,0Z" />
+            <path class="sh" d="M-20,-4 C-18,-26 18,-26 20,-4" />
+            <path class="tn" style="animation-delay:-0.5s" d="M-22,6 q7,18 0,36 t0,36 t0,40" />
+            <path class="tn" style="animation-delay:-0.9s" d="M-11,6 q7,18 0,36 t0,36 t0,40" />
+            <path class="tn" style="animation-delay:-1.4s" d="M0,6 q7,18 0,36 t0,36 t0,40" />
+            <path class="tn" style="animation-delay:-1.8s" d="M11,6 q7,18 0,36 t0,36 t0,40" />
+            <path class="tn" style="animation-delay:-2.2s" d="M22,6 q7,18 0,36 t0,36 t0,40" />
+          </g>
+        </g>
+      </g>
+
+      <path class="sand2"
+        d="M-40,900 L-40,830 C200,800 350,860 560,840 C800,815 950,870 1200,845 C1400,825 1500,860 1640,840 L1640,940 L-40,940Z" />
+      <g class="kp" style="animation-duration:4s;animation-delay:-0s">
+        <path d="M30,880 C0,772 66,657 22,520" />
+        <path class="hi" d="M33,880 C10,772 70,657 26,520" />
+      </g>
+      <g class="kp" style="animation-duration:5s;animation-delay:-1s">
+        <path d="M80,880 C50,805 116,725 72,630" />
+        <path class="hi" d="M83,880 C60,805 120,725 76,630" />
+      </g>
+      <g class="kp" style="animation-duration:6s;animation-delay:-2s">
+        <path d="M140,880 C110,754 176,620 132,460" />
+        <path class="hi" d="M143,880 C120,754 180,620 136,460" />
+      </g>
+      <g class="kp" style="animation-duration:4s;animation-delay:-3s">
+        <path d="M210,880 C180,820 246,756 202,680" />
+        <path class="hi" d="M213,880 C190,820 250,756 206,680" />
+      </g>
+      <g class="kp" style="animation-duration:5s;animation-delay:-1s">
+        <path d="M1400,880 C1370,790 1436,694 1392,580" />
+        <path class="hi" d="M1403,880 C1380,790 1440,694 1396,580" />
+      </g>
+      <g class="kp" style="animation-duration:6s;animation-delay:-2s">
+        <path d="M1470,880 C1440,754 1506,620 1462,460" />
+        <path class="hi" d="M1473,880 C1450,754 1510,620 1466,460" />
+      </g>
+      <g class="kp" style="animation-duration:4s;animation-delay:-0s">
+        <path d="M1540,880 C1510,802 1576,719 1532,620" />
+        <path class="hi" d="M1543,880 C1520,802 1580,719 1536,620" />
+      </g>
+      <g class="kp" style="animation-duration:4s;animation-delay:-3s">
+        <path d="M1585,880 C1555,766 1621,644 1577,500" />
+        <path class="hi" d="M1588,880 C1565,766 1625,644 1581,500" />
+      </g>
+      <g class="kp" style="animation-duration:6s;animation-delay:-2s">
+        <path d="M560,880 C530,829 596,775 552,710" />
+        <path class="hi" d="M563,880 C540,829 600,775 556,710" />
+      </g>
+      <g class="kp" style="animation-duration:5s;animation-delay:-4s">
+        <path d="M640,880 C610,841 676,799 632,750" />
+        <path class="hi" d="M643,880 C620,841 680,799 636,750" />
+      </g>
+      <g class="kp" style="animation-duration:5s;animation-delay:-1s">
+        <path d="M1010,880 C980,823 1046,762 1002,690" />
+        <path class="hi" d="M1013,880 C990,823 1050,762 1006,690" />
+      </g>
+      <g class="kp" style="animation-duration:4s;animation-delay:-3s">
+        <path d="M1100,880 C1070,838 1136,793 1092,740" />
+        <path class="hi" d="M1103,880 C1080,838 1140,793 1096,740" />
+      </g>
+
+      <circle class="snow" cx="663" r="2.3" opacity="0.36" style="animation-duration:19.1s;animation-delay:-24.6s" />
+      <circle class="snow" cx="192" r="1.4" opacity="0.22" style="animation-duration:29.2s;animation-delay:-1.1s" />
+      <circle class="snow" cx="888" r="1.5" opacity="0.30" style="animation-duration:30.1s;animation-delay:-1.8s" />
+      <circle class="snow" cx="1158" r="1.0" opacity="0.29" style="animation-duration:31.8s;animation-delay:-28.4s" />
+      <circle class="snow" cx="1181" r="1.7" opacity="0.22" style="animation-duration:22.9s;animation-delay:-16.7s" />
+      <circle class="snow" cx="272" r="1.3" opacity="0.26" style="animation-duration:20.6s;animation-delay:-9.3s" />
+      <circle class="snow" cx="1396" r="1.1" opacity="0.43" style="animation-duration:32.1s;animation-delay:-11.2s" />
+      <circle class="snow" cx="1121" r="1.9" opacity="0.43" style="animation-duration:31.6s;animation-delay:-14.9s" />
+      <circle class="snow" cx="1088" r="1.5" opacity="0.33" style="animation-duration:30.9s;animation-delay:-13.6s" />
+      <circle class="snow" cx="613" r="1.2" opacity="0.27" style="animation-duration:35.2s;animation-delay:-2.5s" />
+      <circle class="snow" cx="614" r="1.6" opacity="0.55" style="animation-duration:34.0s;animation-delay:-8.6s" />
+      <circle class="snow" cx="149" r="1.0" opacity="0.37" style="animation-duration:34.7s;animation-delay:-4.6s" />
+      <circle class="snow" cx="1001" r="1.5" opacity="0.58" style="animation-duration:19.7s;animation-delay:-16.7s" />
+      <circle class="snow" cx="642" r="1.3" opacity="0.34" style="animation-duration:28.9s;animation-delay:-23.9s" />
+      <circle class="snow" cx="140" r="2.1" opacity="0.58" style="animation-duration:28.4s;animation-delay:-19.9s" />
+      <circle class="snow" cx="124" r="2.0" opacity="0.32" style="animation-duration:30.7s;animation-delay:-20.4s" />
+      <circle class="snow" cx="912" r="1.3" opacity="0.35" style="animation-duration:32.7s;animation-delay:-0.7s" />
+      <circle class="snow" cx="945" r="1.4" opacity="0.44" style="animation-duration:28.9s;animation-delay:-6.5s" />
+      <circle class="snow" cx="588" r="1.0" opacity="0.30" style="animation-duration:26.6s;animation-delay:-26.1s" />
+      <circle class="snow" cx="165" r="1.1" opacity="0.36" style="animation-duration:24.1s;animation-delay:-4.1s" />
+      <circle class="snow" cx="881" r="2.2" opacity="0.31" style="animation-duration:27.1s;animation-delay:-10.8s" />
+      <circle class="snow" cx="779" r="2.3" opacity="0.26" style="animation-duration:21.9s;animation-delay:-7.0s" />
+      <circle class="snow" cx="477" r="0.8" opacity="0.53" style="animation-duration:22.0s;animation-delay:-8.5s" />
+      <circle class="snow" cx="298" r="1.5" opacity="0.35" style="animation-duration:30.5s;animation-delay:-28.6s" />
+      <circle class="snow" cx="1414" r="2.2" opacity="0.58" style="animation-duration:32.4s;animation-delay:-22.2s" />
+      <circle class="snow" cx="935" r="2.2" opacity="0.51" style="animation-duration:37.2s;animation-delay:-23.9s" />
+      <circle class="snow" cx="803" r="1.4" opacity="0.36" style="animation-duration:28.6s;animation-delay:-12.0s" />
+      <circle class="snow" cx="390" r="0.9" opacity="0.28" style="animation-duration:21.6s;animation-delay:-10.2s" />
+      <circle class="snow" cx="107" r="1.0" opacity="0.43" style="animation-duration:29.8s;animation-delay:-28.5s" />
+      <circle class="snow" cx="1256" r="0.8" opacity="0.55" style="animation-duration:31.5s;animation-delay:-4.5s" />
+      <circle class="snow" cx="516" r="2.3" opacity="0.44" style="animation-duration:28.4s;animation-delay:-3.5s" />
+      <circle class="snow" cx="999" r="2.4" opacity="0.39" style="animation-duration:28.6s;animation-delay:-2.6s" />
+      <circle class="snow" cx="209" r="2.0" opacity="0.50" style="animation-duration:28.5s;animation-delay:-20.8s" />
+      <circle class="snow" cx="1057" r="0.8" opacity="0.58" style="animation-duration:29.6s;animation-delay:-4.4s" />
+      <circle class="snow" cx="1112" r="2.3" opacity="0.50" style="animation-duration:24.6s;animation-delay:-19.3s" />
+      <circle class="snow" cx="186" r="1.9" opacity="0.30" style="animation-duration:26.1s;animation-delay:-5.0s" />
+      <circle class="snow" cx="1580" r="1.2" opacity="0.42" style="animation-duration:29.1s;animation-delay:-19.1s" />
+      <circle class="snow" cx="1255" r="2.1" opacity="0.59" style="animation-duration:36.8s;animation-delay:-24.2s" />
+      <circle class="snow" cx="820" r="2.0" opacity="0.29" style="animation-duration:29.4s;animation-delay:-10.7s" />
+      <circle class="snow" cx="59" r="2.4" opacity="0.52" style="animation-duration:28.4s;animation-delay:-5.8s" />
+      <circle class="snow" cx="1239" r="2.3" opacity="0.38" style="animation-duration:38.6s;animation-delay:-29.6s" />
+      <circle class="snow" cx="746" r="0.9" opacity="0.24" style="animation-duration:28.3s;animation-delay:-10.1s" />
+      <circle class="snow" cx="988" r="1.8" opacity="0.56" style="animation-duration:36.5s;animation-delay:-14.4s" />
+      <circle class="snow" cx="1337" r="1.4" opacity="0.46" style="animation-duration:36.4s;animation-delay:-3.6s" />
+      <circle class="snow" cx="795" r="2.1" opacity="0.50" style="animation-duration:28.5s;animation-delay:-5.4s" />
+      <circle class="snow" cx="1302" r="1.3" opacity="0.52" style="animation-duration:39.4s;animation-delay:-11.9s" />
+    </svg>
+    <svg class="sub" viewBox="-420 -250 840 500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hullG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#b3c3cc" />
+          <stop offset=".16" stop-color="#8aa0ad" />
+          <stop offset=".42" stop-color="#4d6676" />
+          <stop offset=".72" stop-color="#27394a" />
+          <stop offset="1" stop-color="#101b24" />
+        </linearGradient>
+        <linearGradient id="sailG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#9fb2bd" />
+          <stop offset=".5" stop-color="#506a79" />
+          <stop offset="1" stop-color="#2a3d4b" />
+        </linearGradient>
+        <linearGradient id="shadeX" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#000" stop-opacity=".72" />
+          <stop offset=".35" stop-color="#000" stop-opacity=".12" />
+          <stop offset=".85" stop-color="#000" stop-opacity="0" />
+          <stop offset="1" stop-color="#000" stop-opacity=".38" />
+        </linearGradient>
+        <radialGradient id="rustG">
+          <stop offset="0" stop-color="#a64f1d" stop-opacity=".85" />
+          <stop offset=".6" stop-color="#6e3413" stop-opacity=".45" />
+          <stop offset="1" stop-color="#6e3413" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="streakG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8a431a" stop-opacity=".8" />
+          <stop offset="1" stop-color="#8a431a" stop-opacity="0" />
+        </linearGradient>
+        <radialGradient id="glassG">
+          <stop offset="0" stop-color="#0d2e38" />
+          <stop offset="1" stop-color="#020a0d" />
+        </radialGradient>
+        <radialGradient id="redG">
+          <stop offset="0" stop-color="#ff6a45" />
+          <stop offset=".5" stop-color="#c2200f" />
+          <stop offset="1" stop-color="#4f0a05" />
+        </radialGradient>
+        <radialGradient id="paleG">
+          <stop offset="0" stop-color="#e6fff5" />
+          <stop offset=".5" stop-color="#7fe6c8" />
+          <stop offset="1" stop-color="#1c6a5a" />
+        </radialGradient>
+        <radialGradient id="haloG">
+          <stop offset="0" stop-color="#ff2a1a" stop-opacity=".32" />
+          <stop offset="1" stop-color="#ff2a1a" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="beamG" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#f0fff8" stop-opacity=".8" />
+          <stop offset=".5" stop-color="#bfeee6" stop-opacity=".2" />
+          <stop offset="1" stop-color="#bfeee6" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="leakG" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#ff3a22" stop-opacity=".6" />
+          <stop offset="1" stop-color="#ff3a22" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="moundG" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="430">
+          <stop offset="0" stop-color="#1f4249" />
+          <stop offset=".2" stop-color="#0d2329" />
+          <stop offset=".6" stop-color="#040d10" />
+          <stop offset="1" stop-color="#020709" />
+        </linearGradient>
+        <radialGradient id="dentG">
+          <stop offset="0" stop-color="#000" stop-opacity=".6" />
+          <stop offset="1" stop-color="#000" stop-opacity="0" />
+        </radialGradient>
+        <filter id="b2" x="-30%" y="-80%" width="160%" height="260%">
+          <feGaussianBlur stdDeviation="2.4" />
+        </filter>
+        <filter id="b6" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="7" />
+        </filter>
+        <filter id="glow2" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="3.2" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <path id="hl"
+          d="M-376,16 C-366,-34 -312,-76 -196,-88 L186,-92 C288,-92 350,-54 376,0 C350,54 288,92 186,92 L-196,88 C-312,76 -366,34 -376,-16 Z" />
+        <clipPath id="hc">
+          <use href="#hl" />
+        </clipPath>
+        <g id="bld">
+          <ellipse cy="-25" rx="6" ry="26" />
+        </g>
+      </defs>
+
+      <ellipse class="halo" cx="0" cy="-10" rx="560" ry="250" />
+
+      <g transform="rotate(-5)">
+        <polygon class="beam" points="362,-12 1500,-340 1500,310" />
+
+        <!-- זנב: סנפירים ומדחף -->
+        <path class="fin" d="M-296,-68 L-352,-148 L-380,-150 L-364,-22 Z" />
+        <path class="fin fin2" d="M-296,68 L-352,148 L-380,150 L-364,22 Z" />
+        <rect class="tailcone" x="-392" y="-15" width="22" height="30" rx="4" />
+        <g transform="translate(-400 0) rotate(-14)">
+          <use href="#bld" class="blade" />
+          <use href="#bld" class="blade" transform="rotate(72)" />
+          <use href="#bld" class="blade" transform="rotate(144)" />
+          <use href="#bld" class="blade" transform="rotate(216)" />
+          <use href="#bld" class="blade" transform="rotate(288)" />
+          <circle class="hub" r="9" />
+        </g>
+        <path class="rope" d="M-408,-18 C-446,8 -428,52 -404,92" />
+
+        <!-- הגוף -->
+        <use class="hull-fill" href="#hl" />
+        <g clip-path="url(#hc)">
+          <rect class="shadeX" x="-380" y="-96" width="760" height="192" />
+          <path class="seam"
+            d="M-282,-95V95 M-202,-95V95 M-127,-95V95 M-52,-95V95 M22,-95V95 M100,-95V95 M180,-95V95 M260,-95V95" />
+          <path class="seam-hi"
+            d="M-280,-95V95 M-200,-95V95 M-125,-95V95 M-50,-95V95 M24,-95V95 M102,-95V95 M182,-95V95 M262,-95V95" />
+          <path class="weld" d="M-380,-34H380 M-380,40H380" />
+          <path class="rivets" d="M-374,-70H374 M-374,-30H374 M-374,44H374" />
+          <g class="rust" filter="url(#b2)">
+            <ellipse cx="-300" cy="6" rx="44" ry="15" />
+            <ellipse cx="-135" cy="-72" rx="56" ry="10" />
+            <ellipse cx="215" cy="-62" rx="34" ry="9" />
+            <ellipse cx="-28" cy="34" rx="66" ry="12" />
+            <ellipse cx="300" cy="24" rx="26" ry="13" />
+            <ellipse cx="-215" cy="-40" rx="30" ry="8" />
+            <ellipse cx="110" cy="-22" rx="24" ry="8" />
+          </g>
+          <g class="streak">
+            <rect x="-282" y="-62" width="5" height="60" />
+            <rect x="-202" y="-30" width="4" height="70" />
+            <rect x="-127" y="-60" width="6" height="90" />
+            <rect x="-52" y="-34" width="4" height="70" />
+            <rect x="22" y="-62" width="5" height="64" />
+            <rect x="100" y="-28" width="6" height="86" />
+            <rect x="180" y="-60" width="4" height="60" />
+            <rect x="260" y="-30" width="5" height="56" />
+            <rect x="-165" y="12" width="3" height="50" />
+            <rect x="60" y="14" width="4" height="46" />
+          </g>
+          <rect class="wl" x="-380" y="46" width="760" height="14" />
+          <rect class="aft" x="-380" y="60" width="760" height="40" />
+          <g class="algae" filter="url(#b2)">
+            <ellipse cx="-290" cy="78" rx="46" ry="10" />
+            <ellipse cx="-140" cy="84" rx="60" ry="9" />
+            <ellipse cx="10" cy="86" rx="70" ry="8" />
+            <ellipse cx="170" cy="80" rx="56" ry="10" />
+            <ellipse cx="290" cy="66" rx="34" ry="9" />
+          </g>
+          <g class="barn">
+            <circle cx="-31" cy="88" r="2.4" />
+            <circle cx="5" cy="69" r="2.5" />
+            <circle cx="86" cy="66" r="2.1" />
+            <circle cx="-270" cy="23" r="1.5" />
+            <circle cx="318" cy="18" r="2.8" />
+            <circle cx="-226" cy="78" r="1.5" />
+            <circle cx="-204" cy="65" r="2.4" />
+            <circle cx="-39" cy="2" r="2.8" />
+            <circle cx="-0" cy="76" r="2.0" />
+            <circle cx="328" cy="41" r="3.0" />
+            <circle cx="-122" cy="72" r="1.6" />
+            <circle cx="176" cy="86" r="2.3" />
+            <circle cx="302" cy="-60" r="1.9" />
+            <circle cx="271" cy="89" r="2.3" />
+            <circle cx="-282" cy="84" r="2.0" />
+            <circle cx="-272" cy="89" r="3.1" />
+            <circle cx="-252" cy="67" r="1.5" />
+            <circle cx="196" cy="79" r="2.4" />
+            <circle cx="-204" cy="67" r="2.8" />
+            <circle cx="-253" cy="70" r="2.0" />
+            <circle cx="311" cy="-24" r="3.3" />
+            <circle cx="-191" cy="86" r="2.8" />
+            <circle cx="-264" cy="-34" r="2.0" />
+            <circle cx="180" cy="72" r="1.6" />
+            <circle cx="-271" cy="70" r="2.7" />
+            <circle cx="-85" cy="89" r="2.5" />
+            <circle cx="49" cy="-38" r="1.7" />
+            <circle cx="270" cy="-30" r="1.8" />
+            <circle cx="158" cy="-36" r="3.5" />
+            <circle cx="252" cy="75" r="1.6" />
+            <circle cx="-304" cy="-31" r="3.0" />
+            <circle cx="-160" cy="12" r="2.0" />
+            <circle cx="-214" cy="66" r="1.9" />
+            <circle cx="39" cy="14" r="2.0" />
+            <circle cx="275" cy="64" r="2.0" />
+            <circle cx="-36" cy="69" r="2.2" />
+            <circle cx="48" cy="73" r="3.4" />
+            <circle cx="317" cy="82" r="2.7" />
+            <circle cx="-237" cy="64" r="3.4" />
+            <circle cx="133" cy="-57" r="2.8" />
+            <circle cx="-12" cy="72" r="3.6" />
+            <circle cx="-280" cy="83" r="3.4" />
+            <circle cx="156" cy="85" r="3.4" />
+            <circle cx="-98" cy="87" r="3.3" />
+          </g>
+          <ellipse class="dent" cx="150" cy="8" rx="40" ry="21" />
+          <path class="dent-hi" d="M118,-4 C132,-16 160,-18 182,-6" />
+          <path class="crack-hull" d="M-334,-14 l15,11 l-7,13 l17,15 l-4,18 l9,10" />
+          <path class="gloss" d="M-330,-52 C-280,-80 -200,-83 -100,-85 L120,-87" />
+          <path class="gloss2" d="M-340,-30 C-330,-42 -322,-48 -306,-56" />
+          <text class="label" x="172" y="26">H-90</text>
+        </g>
+        <use class="hull-line" href="#hl" />
+
+        <!-- צוהר פתוח עם אור אדום -->
+        <g transform="translate(-205 -87)">
+          <polygon class="leak" points="-20,-2 20,-2 70,-170 -70,-170" />
+          <ellipse class="hatch-rim" rx="27" ry="7" />
+          <ellipse class="hatch-dark" rx="20" ry="4.4" />
+          <rect class="hatch-lid" x="10" y="-22" width="32" height="5" rx="2" transform="rotate(-30 10 -19)" />
+          <circle class="sm s1" cx="-6" cy="-14" r="5" />
+          <circle class="sm s2" cx="6" cy="-14" r="4" />
+          <circle class="sm s3" cx="0" cy="-14" r="6" />
+        </g>
+
+        <!-- צריח -->
+        <path class="sail" d="M-62,-88 L-50,-162 Q-44,-181 -22,-181 L98,-181 Q118,-181 124,-162 L140,-88 Z" />
+        <path class="sail-seam" d="M-56,-125H132 M32,-181V-88" />
+        <g class="streak">
+          <rect x="-22" y="-146" width="5" height="46" />
+          <rect x="62" y="-146" width="6" height="52" />
+          <rect x="100" y="-150" width="4" height="48" />
+        </g>
+        <rect class="slit s-a" x="-34" y="-158" width="28" height="9" rx="2" />
+        <rect class="slit s-b" x="6" y="-158" width="28" height="9" rx="2" />
+        <rect class="slit s-dead" x="46" y="-158" width="28" height="9" rx="2" />
+        <rect class="slit s-c" x="86" y="-158" width="22" height="9" rx="2" />
+        <path class="plane" d="M-58,-128 L-98,-122 L-98,-113 L-58,-109 Z" />
+        <path class="plane" d="M132,-128 L172,-122 L172,-113 L132,-109 Z" />
+        <rect class="scope" x="12" y="-236" width="7" height="56" rx="2" />
+        <path class="scope" d="M12,-236 L19,-236 L28,-242 L28,-231 L19,-227 Z" />
+        <circle class="glint" cx="27" cy="-236.5" r="2.4" />
+        <rect class="scope" x="40" y="-214" width="5" height="34" rx="2" />
+        <path class="scope" d="M40,-214 L45,-214 L52,-218 L52,-209 L45,-206 Z" />
+        <rect class="mast" x="105" y="-240" width="3" height="60" />
+        <rect class="mast" x="96" y="-226" width="21" height="2.6" />
+        <circle class="beacon" cx="106.5" cy="-243" r="4.4" />
+        <path class="cable" d="M124,-130 C152,-104 140,-64 152,-18" />
+
+        <!-- פתחי אור -->
+        <g class="ph" transform="translate(-240 -6)">
+          <circle class="ring" r="22" />
+          <circle class="bolts" r="18.6" />
+          <circle class="glass" r="15" />
+          <circle class="gl dim" r="13" />
+          <path class="shine" d="M-9,-6 a10 10 0 0 1 9 -7" />
+        </g>
+        <g class="ph" transform="translate(-165 -6)">
+          <circle class="ring" r="22" />
+          <circle class="bolts" r="18.6" />
+          <circle class="glass" r="15" />
+          <circle class="gl red" r="13" />
+          <path class="shine" d="M-9,-6 a10 10 0 0 1 9 -7" />
+          <path class="crack" d="M-4,-14 L2,-6 L-5,0 L4,6 L-2,13 M2,-6 L11,-9 M-5,0 L-13,2" />
+        </g>
+        <g class="ph" transform="translate(-90 -6)">
+          <circle class="ring" r="22" />
+          <circle class="bolts" r="18.6" />
+          <circle class="glass" r="15" />
+          <path class="shine" d="M-9,-6 a10 10 0 0 1 9 -7" />
+        </g>
+        <g class="ph" transform="translate(-15 -6)">
+          <circle class="ring" r="22" />
+          <circle class="bolts" r="18.6" />
+          <circle class="glass" r="15" />
+          <circle class="gl pale" r="13" />
+          <ellipse class="pass" cx="-26" cy="0" rx="9" ry="16" />
+          <path class="shine" d="M-9,-6 a10 10 0 0 1 9 -7" />
+        </g>
+        <g class="ph" transform="translate(60 -6)">
+          <circle class="ring" r="22" />
+          <circle class="bolts" r="18.6" />
+          <circle class="glass" r="15" />
+          <circle class="gl red" r="13" />
+          <path class="shine" d="M-9,-6 a10 10 0 0 1 9 -7" />
+          <path class="crack" d="M-4,-14 L2,-6 L-5,0 L4,6 L-2,13 M2,-6 L11,-9 M-5,0 L-13,2" />
+        </g>
+
+        <!-- הפנס בחרטום -->
+        <circle class="lamp-ring" cx="354" cy="-12" r="16" />
+        <circle class="lamp-glass" cx="357" cy="-12" r="10.5" />
+        <path class="lamp-x" d="M347,-12H368 M357,-22V-2" />
+
+        <!-- אצות על הגוף -->
+        <path class="weed" d="M-330,50 c-12,-34 12,-64 -4,-104" />
+        <path class="weed w2" d="M-300,60 c-10,-26 10,-50 0,-80" />
+        <path class="weed w3" d="M-352,34 c-14,-22 8,-44 -8,-70" />
+
+        <!-- בועות מהסדק -->
+        <circle class="sb b1" cx="-318" cy="44" r="3" />
+        <circle class="sb b2" cx="-322" cy="44" r="2.2" />
+        <circle class="sb b3" cx="-316" cy="44" r="3.6" />
+        <circle class="sb b4" cx="-320" cy="44" r="2.6" />
+      </g>
+
+      <!-- גל החול, שמכסה את חצי הצוללת -->
+      <g transform="translate(300 78) rotate(-18)">
+        <ellipse class="buoy" rx="27" ry="10" />
+        <ellipse class="buoy-r" rx="27" ry="10" />
+      </g>
+      <path class="mound"
+        d="M-1500,168 C-1100,150 -800,138 -440,136 C-390,80 -318,46 -246,74 C-150,106 -60,68 40,80 C150,94 250,62 330,88 C390,106 440,122 470,128 C760,140 1100,152 1600,160 L1600,1000 L-1500,1000 Z" />
+      <path class="mound-rim"
+        d="M-440,136 C-390,80 -318,46 -246,74 C-150,106 -60,68 40,80 C150,94 250,62 330,88 C390,106 440,122 470,128" />
+      <path class="ripple"
+        d="M-380,120 q40,-12 80,0 M-250,112 q50,-14 100,0 M-60,106 q60,-12 120,0 M120,112 q50,-12 100,0 M260,116 q40,-10 80,0 M-300,150 q60,-10 120,0 M-20,140 q70,-12 140,0 M200,150 q60,-10 120,0" />
+      <path class="rock" d="M-120,96 q10,-26 34,-22 q22,4 20,24 z" />
+      <path class="rock" d="M250,100 q8,-18 26,-14 q16,4 14,18 z" />
+    </svg>
+    <div class="fog f1"></div>
+    <div class="fog f2"></div>
+    <div class="alarm"></div>
+    <i class="bub" style="--i:0"></i><i class="bub" style="--i:1"></i><i class="bub" style="--i:2"></i><i class="bub"
+      style="--i:3"></i><i class="bub" style="--i:4"></i><i class="bub" style="--i:5"></i><i class="bub"
+      style="--i:6"></i><i class="bub" style="--i:7"></i><i class="bub" style="--i:8"></i><i class="bub"
+      style="--i:9"></i><i class="bub" style="--i:10"></i><i class="bub" style="--i:11"></i><i class="bub"
+      style="--i:12"></i><i class="bub" style="--i:13"></i><i class="bub" style="--i:14"></i><i class="bub"
+      style="--i:15"></i>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+    <div class="blackout"></div>
+  </div>
+
+  <!-- התוכן -->
+  <div class="content">
+    <span class="tag"><i class="dot"></i>אות מצוקה · חדר בריחה · בלי הוראות</span>
+
+    <h1 class="title" data-text="הצוללת הטבועה">הצוללת הטבועה</h1>
+
+    <div class="depth">עומק 90 מטר. החמצן אוזל.</div>
+    <div class="o2"><i></i></div>
+
+    <div class="log">
+      <div class="log-head">יומן הקברניט · יום 3</div>
+      <p>החשמל נפל. הדלתות ננעלו מבחוץ.</p>
+      <p>שמענו דפיקות מהחדר הסמוך... אבל כולנו כאן.</p>
+      <p class="warn">אם אתם קוראים את זה, אל תסמכו על הדלת הבאה.</p>
+    </div>
+
+    <div class="chips">
+      <div><span>חמצן</span><b>{{ settings.totalTimeText() }}</b></div>
+      <div><span>חדרים</span><b>{{ settings.roomsCount() }}</b></div>
+      <div><span>קושי</span><b>4/5</b></div>
+      <div class="hot"><span>מתח</span><b>5/5</b></div>
+    </div>
+
+    <button class="btn" (click)="navigateToGame()">לצלול פנימה</button>
+    <small class="micro">אין דרך חזרה. תנשמו עמוק.</small>
+  </div>
+
+</section>

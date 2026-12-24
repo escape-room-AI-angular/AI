@@ -1,0 +1,87 @@
+:host { display: block; }
+
+svg { display: block; width: 100%; height: auto; }
+
+/* אנימציות האיור */
+.drip { fill: #9fd8e8; animation: drip 3.2s linear infinite; }
+@keyframes drip {
+  0%   { transform: translateY(0); opacity: 0; }
+  8%   { opacity: .9; }
+  100% { transform: translateY(380px); opacity: 0; }
+}
+.blink { animation: blink 1.6s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+@keyframes fadeIn { from { opacity: 0; } }
+
+/* אזורי הלחיצה על האיור */
+.hit { position: absolute; cursor: pointer; }
+.hit:focus { outline: none; }
+.hit:focus-visible { outline: 3px solid #8fb8ff; outline-offset: 2px; }
+
+.hit-painting { left: 51.28%; top: 19.30%; width: 23.67%; height: 29.82%; }
+.hit-painting-open { left: 46.35%; top: 19.30%; width: 5.92%; height: 33.33%; }
+.hit-shelf { left: 80.87%; top: 22.81%; width: 15.78%; height: 56.14%; }
+.hit-fake { left: 40.04%; top: 65.96%; width: 6.11%; height: 4.21%; }
+.hit-safe { left: 55.23%; top: 25.61%; width: 15.78%; height: 17.54%; }
+.hit-book { left: 87.77%; top: 34.21%; width: 2.56%; height: 12.63%; }
+
+/* חלונות הפתקים (נפתחים בלי קוד, בעזרת כפתורי רדיו מוסתרים) */
+.mr { display: none; }
+.mdl {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  place-items: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, .76);
+  animation: fadeIn .25s;
+}
+#m-fake:checked ~ .mdl-fake,
+#m-book:checked ~ .mdl-book { display: grid; }
+
+.scrim { position: absolute; inset: 0; cursor: default; }
+
+.mc {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow: auto;
+  background: linear-gradient(180deg, #0f2330, #0a1822);
+  border: 1px solid #1d4254;
+  border-radius: 20px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .7);
+  color: #e8eaf0;
+  font-family: 'Heebo', sans-serif;
+  line-height: 1.6;
+}
+.mc .x {
+  align-self: flex-start;
+  display: grid;
+  place-items: center;
+  color: #8fb0bd;
+  font-size: 22px;
+  height: 36px;
+  width: 36px;
+  cursor: pointer;
+}
+.mc .x:hover { color: #e8eaf0; }
+.kicker { font-size: 13px; color: #f5b544; font-weight: 700; letter-spacing: .5px; }
+.mc h3 { margin: 0; font-size: 28px; font-weight: 900; }
+
+.paper {
+  background: #e9e1c8;
+  color: #2b2514;
+  border-radius: 10px;
+  padding: 18px 22px;
+  font-size: 20px;
+  line-height: 1.9;
+  box-shadow: inset 0 0 30px rgba(120, 90, 30, .25);
+  transform: rotate(-.6deg);
+}
+.paper s { color: #7a3030; }

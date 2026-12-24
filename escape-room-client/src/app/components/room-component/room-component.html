@@ -1,0 +1,65 @@
+<div class="ttl">
+  <small>חדר {{ roomService.roomNumber() }} מתוך {{ dots.length }}</small>
+  <b>{{ roomService.currentRoom().name }}</b>
+</div>
+
+<button
+  class="icon hint-btn"
+  type="button"
+  (click)="hints()"
+  [disabled]="roomService.countHint() <= 0 || roomService.shownHints().length >= roomService.currentRoom().hints.length">
+  רמז ({{ roomService.countHint() }})
+</button>
+
+<div class="dots">
+  <span>התקדמות</span>
+  @for (n of dots; track n) {
+    <i [class.on]="roomService.roomNumber() > n" [class.cur]="roomService.roomNumber() === n"></i>
+  }
+</div>
+
+@if (puzzleOpen()) {
+  @switch (roomService.currentRoom().puzzleType) {
+    @case ('switches') {
+      <app-puzzle-switches-component
+        [answer]="roomService.currentRoom().puzzles"
+        (solved)="onSolved()"
+        (closed)="puzzleOpen.set(false)">
+      </app-puzzle-switches-component>
+    }
+     @case('code') {
+      <app-puzzle-code-component
+        [answer]="roomService.currentRoom().puzzles"
+        (solved)="onSolved()"
+        (closed)="puzzleOpen.set(false)">
+      </app-puzzle-code-component>
+  }
+}}
+
+<div class="stage" #stage
+  (pointermove)="stage.style.setProperty('--mx', ($event.clientX - stage.getBoundingClientRect().left) + 'px'); stage.style.setProperty('--my', ($event.clientY - stage.getBoundingClientRect().top) + 'px')">
+
+  @switch (roomService.roomNumber()) {
+    @case (1) {
+      <app-room1-component
+        (note)="roomService.findNote($event)"
+        (openPuzzle)="puzzleOpen.set(true)">
+      </app-room1-component>
+    }
+    @case (2) {
+    <app-room2
+      (note)="roomService.findNote($event)"
+      (openPuzzle)="puzzleOpen.set(true)">
+    </app-room2>
+  }
+  }
+
+  <div class="tint"></div>
+  <div class="dark"></div>
+  <div class="scan"></div>
+</div>
+
+<div class="under">
+  <app-notes-component [notes]="roomService.shownNotes()"></app-notes-component>
+  <app-hints-component [hints]="roomService.shownHints()"></app-hints-component>
+</div>

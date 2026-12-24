@@ -1,0 +1,34 @@
+<div class="mdl">
+  <div class="scrim" (click)="closed.emit()"></div>
+
+  <div class="mc" role="dialog" aria-modal="true" aria-label="הכספת">
+    <button class="x" type="button" (click)="closed.emit()" aria-label="סגירה">✕</button>
+
+    <div class="kicker">תא הקברניט</div>
+    <h3>הכספת</h3>
+    <p>מנעול דיגיטלי עם ארבע ספרות. תחתיו חרוט: "הזמן עוצר, הקוד ממשיך".</p>
+
+    <input class="i" type="text" inputmode="numeric" placeholder="ארבע ספרות"
+      maxlength="4"
+      (input)="message.set('')"
+      (keypress)="$event.key < '0' || $event.key > '9' ? $event.preventDefault() : null"
+      (paste)="$event.preventDefault()"
+      [formControl]="code" />
+
+    @if (code.invalid && (code.dirty || code.touched)) {
+      @if (code.hasError('required')) {
+        <p class="error">יש להזין קוד</p>
+      }
+      @if (code.hasError('minlength')) {
+        <p class="error">הקוד קצר מדי, צריך ארבע ספרות</p>
+      }
+      @if (code.hasError('pattern')) {
+        <p class="error">הקוד יכול להכיל ספרות בלבד</p>
+      }
+    }
+
+    <button class="btn" type="button" (click)="run()">אישור</button>
+
+    <div class="msg">{{ message() }}</div>
+  </div>
+</div>

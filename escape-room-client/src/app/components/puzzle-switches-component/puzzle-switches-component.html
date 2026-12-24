@@ -1,0 +1,25 @@
+<div class="mdl">
+  <div class="scrim" (click)="closed.emit()"></div>
+
+  <div class="mc" role="dialog" aria-modal="true" aria-label="לוח המתגים">
+    <button class="x" type="button" (click)="closed.emit()" aria-label="סגירה">✕</button>
+
+    <div class="kicker">חדר הבקרה</div>
+    <h3>לוח המתגים</h3>
+    <p>חמישה מתגים. המערכת תעלה רק בהגדרה אחת נכונה.</p>
+
+    <div class="sw">
+      @for (v of switches(); track $index) {
+        <button class="lever" type="button" (click)="toggle($index);message.set('')" >
+          <div class="slot">
+            <div class="knob" [class.up]="v === 1" [class.dn]="v === 0"></div>
+          </div>
+          {{ $index + 1 }}
+        </button>
+      }
+    </div>
+
+    <div class="msg">{{ message() }}</div>
+    <button class="btn" type="button" (click)="run()">הפעלה</button>
+  </div>
+</div>

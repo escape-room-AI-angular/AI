@@ -1,0 +1,15 @@
+:host { display: block; }
+
+.card {
+  height: 100%;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 18px;
+  min-height: 90px;
+  backdrop-filter: blur(4px);
+}
+.card h4 { margin: 0 0 6px; font-size: 14px; color: var(--teal); letter-spacing: .5px; }
+.card ul { margin: 0; padding: 0 18px 0 0; font-size: 16px; color: #d6e4eb; }
+.card li { margin: 4px 0; }
+.mute { color: var(--mute); font-size: 15px; }

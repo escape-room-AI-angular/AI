@@ -1,0 +1,114 @@
+/* הקומפוננטה לא יוצרת קופסה: החלון מוצג מעל כל המסך */
+:host { display: contents; }
+
+.mdl {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, .76);
+  animation: fadeIn .25s;
+}
+@keyframes fadeIn { from { opacity: 0; } }
+
+/* לחיצה על הרקע סוגרת */
+.scrim { position: absolute; inset: 0; }
+
+.mc {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow: auto;
+  background: linear-gradient(180deg, #0f2330, #0a1822);
+  border: 1px solid #1d4254;
+  border-radius: 20px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .7);
+  color: #e8eaf0;
+  font-family: 'Heebo', sans-serif;
+  line-height: 1.6;
+}
+
+.x {
+  align-self: flex-start;
+  background: none;
+  border: 0;
+  color: #8fb0bd;
+  font-size: 22px;
+  height: 36px;
+  width: 36px;
+  cursor: pointer;
+}
+.x:hover { color: #e8eaf0; }
+
+.kicker { font-size: 13px; color: #f5b544; font-weight: 700; letter-spacing: .5px; }
+.mc h3 { margin: 0; font-size: 28px; font-weight: 900; }
+.mc p { margin: 0; font-size: 18px; line-height: 1.8; color: #d2dfe6; }
+
+/* המתגים */
+.sw {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  background: #05100c;
+  border: 2px solid #1d4a3c;
+  border-radius: 14px;
+  padding: 20px 12px;
+}
+.lever {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 0;
+  color: #9fe0c4;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.slot {
+  width: 34px;
+  height: 110px;
+  border-radius: 12px;
+  background: #020806;
+  border: 2px solid #2a5a4a;
+  position: relative;
+}
+.knob {
+  position: absolute;
+  left: 3px;
+  width: 24px;
+  height: 44px;
+  border-radius: 9px;
+  background: linear-gradient(#e8e8e8, #9aa);
+  transition: top .2s;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, .5);
+}
+.knob.up { top: 3px;  background: linear-gradient(#7ff0a8, #2fae6e); }
+.knob.dn { top: 57px; background: linear-gradient(#ff8a7e, #c4372c); }
+
+/* הודעת שגיאה */
+.msg { min-height: 24px; font-size: 17px; color: #ff8a7e; }
+
+/* כפתור ההפעלה */
+.btn {
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #f5b544, #ffd57a);
+  color: #1a1305;
+  border: none;
+  border-radius: 14px;
+  height: 58px;
+  cursor: pointer;
+  transition: transform .12s, filter .2s, box-shadow .2s;
+}
+.btn:hover { filter: brightness(1.08); box-shadow: 0 0 28px rgba(245, 181, 68, .45); }
+.btn:active { transform: scale(.97); }

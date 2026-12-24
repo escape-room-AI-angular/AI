@@ -1,0 +1,92 @@
+/* הקומפוננטה לא יוצרת קופסה: החלון מוצג מעל כל המסך */
+:host { display: contents; }
+
+.mdl {
+  display: grid;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  place-items: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, .76);
+  animation: fadeIn .25s;
+}
+@keyframes fadeIn { from { opacity: 0; } }
+
+/* לחיצה על הרקע סוגרת */
+.scrim { position: absolute; inset: 0; cursor: default; }
+
+.mc {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow: auto;
+  background: linear-gradient(180deg, #0f2330, #0a1822);
+  border: 1px solid #1d4254;
+  border-radius: 20px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .7);
+  color: #e8eaf0;
+  font-family: 'Heebo', sans-serif;
+  line-height: 1.6;
+}
+.mc .x {
+  align-self: flex-start;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  color: #8fb0bd;
+  font-size: 22px;
+  height: 36px;
+  width: 36px;
+  cursor: pointer;
+}
+.mc .x:hover { color: #e8eaf0; }
+.kicker { font-size: 13px; color: #f5b544; font-weight: 700; letter-spacing: .5px; }
+.mc h3 { margin: 0; font-size: 28px; font-weight: 900; }
+.mc p { margin: 0; font-size: 18px; line-height: 1.8; color: #d2dfe6; }
+
+/* שדה הקוד */
+input.i {
+  width: 100%;
+  box-sizing: border-box;
+  height: 56px;
+  border-radius: 12px;
+  border: 1px solid #2f5566;
+  background: #06121a;
+  color: #e8eaf0;
+  font-family: inherit;
+  font-size: 26px;
+  padding: 0 16px;
+  text-align: center;
+  letter-spacing: 6px;
+}
+input.i::placeholder { letter-spacing: 0; font-size: 18px; color: #5f7f8c; }
+input.i:focus-visible { outline: 3px solid #8fb8ff; outline-offset: 2px; }
+
+/* הודעות הוולידציה */
+.mc p.error { margin: 0; font-size: 16px; line-height: 1.5; color: #ff8a7e; }
+
+/* הכפתור */
+.btn {
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #f5b544, #ffd57a);
+  color: #1a1305;
+  border: none;
+  border-radius: 14px;
+  height: 58px;
+  cursor: pointer;
+  transition: transform .12s, filter .2s, box-shadow .2s;
+}
+.btn:hover { filter: brightness(1.08); box-shadow: 0 0 28px rgba(245, 181, 68, .45); }
+.btn:active { transform: scale(.97); }
+
+/* הודעת שגיאה של התשובה (מה-TS) */
+.msg { min-height: 24px; font-size: 17px; color: #ff8a7e; }

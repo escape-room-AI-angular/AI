@@ -1,0 +1,89 @@
+/* הקומפוננטה היא תוכן הבמה: קופסה רגילה, בלי מיקום, כדי שאזורי הלחיצה יתייחסו ל-.stage */
+:host { display: block; }
+
+svg { display: block; width: 100%; height: auto; }
+
+/* אנימציות האיור */
+.drip { fill: #9fd8e8; animation: drip 3.2s linear infinite; }
+@keyframes drip {
+  0%   { transform: translateY(0); opacity: 0; }
+  8%   { opacity: .9; }
+  100% { transform: translateY(380px); opacity: 0; }
+}
+.pb { fill: none; stroke: #bfeaf2; opacity: .6; animation: pbub 4s linear infinite; }
+@keyframes pbub {
+  0%   { transform: translateY(24px); opacity: 0; }
+  30%  { opacity: .7; }
+  100% { transform: translateY(-34px); opacity: 0; }
+}
+.blink { animation: blink 1.6s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+
+/* ---------- אזורי הלחיצה על האיור ---------- */
+.hit { position: absolute; cursor: pointer; }
+.hit-ext { left: 5.52%; top: 59.65%; width: 4.73%; height: 23.51%; }
+.hit-note { left: 55.23%; top: 59.30%; width: 3.94%; height: 7.02%; }
+.hit-sign { left: 88.17%; top: 28.77%; width: 8.68%; height: 5.96%; }
+.hit-chair { left: 31.16%; top: 57.89%; width: 12.62%; height: 24.91%; }
+.hit-map { left: 4.93%; top: 22.81%; width: 17.75%; height: 28.07%; }
+.hit-panel { left: 75.54%; top: 50.88%; width: 11.84%; height: 14.04%; }
+
+/* ---------- חלונות הפתקים ---------- */
+.mr { display: none; }
+.mdl {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  place-items: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, .76);
+  animation: fadeIn .25s;
+}
+@keyframes fadeIn { from { opacity: 0; } }
+#m-ext:checked   ~ .mdl-ext,
+#m-note:checked  ~ .mdl-note,
+#m-sign:checked  ~ .mdl-sign,
+#m-chair:checked ~ .mdl-chair,
+#m-map:checked   ~ .mdl-map { display: grid; }
+
+.scrim { position: absolute; inset: 0; cursor: default; }
+.mc {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow: auto;
+  background: linear-gradient(180deg, #0f2330, #0a1822);
+  border: 1px solid #1d4254;
+  border-radius: 20px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .7);
+}
+.mc .x {
+  align-self: flex-start;
+  display: grid;
+  place-items: center;
+  color: var(--mute);
+  font-size: 22px;
+  height: 36px;
+  width: 36px;
+  cursor: pointer;
+}
+.mc .x:hover { color: var(--ink); }
+.kicker { font-size: 13px; color: var(--amber); font-weight: 700; letter-spacing: .5px; }
+.mc h3 { margin: 0; font-size: 28px; font-weight: 900; }
+.paper {
+  background: #e9e1c8;
+  color: #2b2514;
+  border-radius: 10px;
+  padding: 18px 22px;
+  font-size: 20px;
+  line-height: 1.9;
+  box-shadow: inset 0 0 30px rgba(120, 90, 30, .25);
+  transform: rotate(-.6deg);
+}
+.paper s { color: #7a3030; }

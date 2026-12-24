@@ -1,0 +1,38 @@
+<main class="admin-page" dir="rtl">
+    <section class="card">
+        <h1>זמן המשחק</h1>
+        <p>הזמן עכשיו: {{ settings.totalTimeText() }}</p>
+        <label for="time">זמן חדש, בשניות:</label>
+        <input id="time" type="number" min="10" max="7200" [formControl]="time">
+        <button type="button" (click)="saveTime()">שמירה</button>
+        <p>{{ timeMessage() }}</p>
+        <h1>ניהול משתמשים</h1>
+        <p>רשומים {{ users().length }} משתמשים</p>
+
+        @if (errorMessage()) {
+        <p class="error">{{ errorMessage() }}</p>
+        }
+
+        <table>
+            <thead>
+                <tr>
+                    <th>שם משתמש</th>
+                    <th>אימייל</th>
+                    <th>סוג</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (user of users(); track user._id) {
+                <tr>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.isAdmin ? 'מנהל' : 'שחקן' }}</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+
+        <button type="button" (click)="exit()">יציאה</button>
+        <button type="button" (click)="toHome()">למשחק</button>
+    </section>
+</main>

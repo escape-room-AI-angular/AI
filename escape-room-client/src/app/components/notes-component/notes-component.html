@@ -1,0 +1,12 @@
+<div class="card">
+  <h4>הפנקס שלכם</h4>
+  @if (notes.length > 0) {
+    <ul>
+      @for (note of notes; track $index) {
+        <li>{{ note }}</li>
+      }
+    </ul>
+  } @else {
+    <div class="mute">ריק. מה שתגלו יירשם כאן.</div>
+  }
+</div>

@@ -1,0 +1,145 @@
+:host {
+  display: block;
+}
+
+.login-page {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, #0f3a44 0%, transparent 60%),
+    linear-gradient(180deg, #08242b 0%, #04141a 55%, #020a0d 100%);
+  font-family: 'Heebo', 'Rubik', 'Segoe UI', Arial, sans-serif;
+  color: #fff;
+}
+
+/* קרני אור מהמים */
+.beam {
+  position: absolute;
+  top: -10%;
+  width: 18vw;
+  height: 120%;
+  background: linear-gradient(180deg, rgba(120, 220, 230, 0.14), transparent 70%);
+  transform: rotate(12deg);
+  filter: blur(6px);
+  pointer-events: none;
+}
+.beam-1 { left: 12%; }
+.beam-2 { left: 55%; opacity: 0.7; transform: rotate(-10deg); }
+
+/* הכרטיס */
+.login-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: rgba(4, 16, 22, 0.82);
+  border: 1px solid rgba(120, 220, 230, 0.12);
+  border-inline-start: 3px solid #ff5a4d;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(255, 90, 77, 0.08);
+  backdrop-filter: blur(6px);
+}
+
+/* תג עליון */
+.badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffe9d6;
+  background: rgba(255, 90, 77, 0.08);
+  border: 1px solid rgba(255, 90, 77, 0.5);
+  border-radius: 999px;
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff3b30;
+  box-shadow: 0 0 8px #ff3b30;
+}
+
+.title {
+  margin: 0;
+  font-size: 2.4rem;
+  font-weight: 800;
+  text-shadow: 0 0 24px rgba(120, 230, 240, 0.35);
+}
+
+/* שדות */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: 0.9rem;
+  color: #ffc247;
+  font-weight: 600;
+}
+
+input {
+  padding: 12px 14px;
+  font-size: 1rem;
+  color: #fff;
+  background: rgba(8, 28, 36, 0.9);
+  border: 1px solid rgba(120, 220, 230, 0.2);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+input:focus {
+  border-color: #ff8a3d;
+  box-shadow: 0 0 0 3px rgba(255, 138, 61, 0.25);
+}
+input.ng-invalid.ng-touched {
+  border-color: #ff5a4d;
+}
+
+/* הודעות שגיאה */
+.error {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #ff8d80;
+}
+
+/* כפתור */
+.submit-btn {
+  margin-top: 6px;
+  padding: 14px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #1a0d05;
+  background: linear-gradient(90deg, #ff5a36, #ffb23f);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 0 24px rgba(255, 110, 50, 0.4);
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+}
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 0 34px rgba(255, 130, 50, 0.6);
+}
+.submit-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+.submit-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

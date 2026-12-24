@@ -1,0 +1,70 @@
+<main class="fail">
+
+  <div class="alarm"></div>
+  <div class="noise"></div>
+
+  <!-- חלק 1: מסך מערכת החיים, שנכבה -->
+  <section class="hud">
+    <div class="warn"><span>אזהרה: חמצן קריטי</span></div>
+
+    <div class="panels">
+      <div class="dial">
+        <svg viewBox="0 0 220 220" aria-hidden="true">
+          <circle class="track" cx="110" cy="110" r="96" />
+          <circle class="arc" cx="110" cy="110" r="96" pathLength="1" />
+        </svg>
+        <div class="dial-text">
+          <b class="o2"></b>
+          <small>חמצן</small>
+        </div>
+      </div>
+
+      <div class="bpm-box">
+        <small>דופק</small>
+        <b class="bpm"></b>
+      </div>
+    </div>
+
+    <svg class="ecg" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+      <path pathLength="1" d="M0 80 H100
+        L112 80 L120 68 L128 80 L140 80 L146 112 L156 14 L166 146 L174 80 L190 80 L202 64 L216 80
+        H340
+        L352 80 L360 68 L368 80 L380 80 L386 112 L396 14 L406 146 L414 80 L430 80 L442 64 L456 80
+        H640
+        L652 80 L660 74 L668 80 L680 80 L686 96 L694 50 L702 104 L710 80 L722 80 L732 72 L744 80
+        H1200" />
+    </svg>
+  </section>
+
+  <!-- סדקים במסך -->
+  <svg class="cracks" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+    <path pathLength="1" d="M0 0 L120 90 L100 170 L210 260 L190 330 L300 420 L330 600" />
+    <path pathLength="1" d="M1000 0 L880 110 L905 190 L780 250 L800 330 L690 410 L700 600" />
+    <path pathLength="1" d="M210 260 L330 240 L420 290" />
+    <path pathLength="1" d="M780 250 L660 270 L600 330" />
+    <path pathLength="1" d="M500 600 L520 500 L470 430 L520 360" />
+  </svg>
+
+  <!-- חלק 2: התוצאה, על מסך שחור -->
+  <section class="result">
+    <div class="tag">אות אבד</div>
+
+    <h1 class="title" data-text="נגמר האוויר">נגמר האוויר</h1>
+    <p class="sub">הזמן נגמר לפני שהצלחתם לצאת מהצוללת.</p>
+
+    <div class="stats">
+      <div class="stat">
+        <span>זמן שחלף</span>
+        <b>{{ settings.totalTimeText() }}</b>
+      </div>
+      <div class="stat">
+        <span>חמצן</span>
+        <b class="zero">0%</b>
+      </div>
+    </div>
+
+    <button class="btn" type="button" (click)="toHome()">לנסות שוב</button>
+    <div class="flatline"></div>
+  </section>
+
+</main>
