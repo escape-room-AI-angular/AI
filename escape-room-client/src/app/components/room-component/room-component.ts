@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, inject, signal } from '@angular/core';
+import { Component, EventEmitter, Output,computed, inject, signal } from '@angular/core';
 import { Rooms } from '../../services/rooms/rooms';
 import { NotesComponent } from '../notes-component/notes-component';
 import { HintsComponent } from '../hints-component/hints-component';
@@ -16,7 +16,7 @@ import { PuzzleCodeComponent } from '../puzzle-code-component/puzzle-code-compon
 export class RoomComponent {
   roomService = inject(Rooms);
   puzzleOpen = signal(false);
-  dots = [1, 2, 3, 4];
+  dots = computed(() => this.roomService.rooms().map((_, i) => i + 1));
   @Output() roomSolved = new EventEmitter<void>();
 
   hints() {

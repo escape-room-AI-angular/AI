@@ -1,5 +1,5 @@
 <div class="ttl">
-  <small>חדר {{ roomService.roomNumber() }} מתוך {{ dots.length }}</small>
+  <small>חדר {{ roomService.roomNumber() }} מתוך {{ dots().length }}</small>
   <b>{{ roomService.currentRoom().name }}</b>
 </div>
 
@@ -13,7 +13,7 @@
 
 <div class="dots">
   <span>התקדמות</span>
-  @for (n of dots; track n) {
+  @for (n of dots(); track n) {
     <i [class.on]="roomService.roomNumber() > n" [class.cur]="roomService.roomNumber() === n"></i>
   }
 </div>

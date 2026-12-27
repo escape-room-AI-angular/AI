@@ -6,7 +6,6 @@ import { Router } from '@angular/router';
 
 
 
-
 @Component({
   imports: [ReactiveFormsModule],
   selector: 'app-login-component',
@@ -18,6 +17,7 @@ import { Router } from '@angular/router';
 export class LoginComponent {
   logInService = inject(LogInService);
   private router = inject(Router);
+    showPassword = signal(false);
   userLogIn = new FormGroup({
     "username": new FormControl('', [Validators.required, Validators.minLength(2)]),
     "password": new FormControl('', [Validators.required, Validators.minLength(8)]),
@@ -45,4 +45,10 @@ export class LoginComponent {
     });
 
   }
+  togglePassword() {
+    this.showPassword.update(v => !v);
+  }
+ goToRegister() {
+  this.router.navigate(['/register']);
+}
 }

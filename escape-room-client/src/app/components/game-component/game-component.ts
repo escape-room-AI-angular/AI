@@ -18,6 +18,13 @@ export class GameComponent implements OnDestroy, OnInit {
   roomService = inject(Rooms);
   started = signal(false);
   transition = signal(false);
+    booted = signal(false);
+    lines = [
+    'אתם מתעוררים על רצפה קרה ורטובה.',
+    'אזעקה מיללת, החדר רועד, ומשהו מטפטף בחושך.',
+    'אתם בתוך צוללת, והיא לא זזה.',
+  ];
+  motes = Array.from({ length: 60 }, (_, i) => i);
 
   onRoomSolved() {
     if (this.transition())
@@ -29,7 +36,7 @@ export class GameComponent implements OnDestroy, OnInit {
     }
     this.transition.set(true);
     setTimeout(() => this.roomService.nextRoom(), 800);   
-    setTimeout(() => this.transition.set(false), 2800);  
+    setTimeout(() => this.transition.set(false), 3000);  
   }
 
   sound() {
@@ -46,6 +53,7 @@ export class GameComponent implements OnDestroy, OnInit {
   }
 
   ngOnInit() {
+    setTimeout(() => this.booted.set(true), 3000);
     this.navService.reset();
     this.roomService.reset();
     this.roomService.loadRooms();

@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
 import { roomsData } from './rooms-data.js';
 
 const PORT = process.env.PORT || 3000;
@@ -25,6 +26,8 @@ const roomSchema = new mongoose.Schema({
   notes: [String],
   puzzles: { type: String, required: true },
   puzzleType: { type: String, required: true },
+  html: String,
+  css: String,
 });
 const Room = mongoose.model('Room', roomSchema, 'gameRooms');
 
@@ -152,12 +155,123 @@ app.post('/api/login', async (req, res) => {
     const users = await User.find({ username: username.trim() });
     for (const u of users) {
       if (await bcrypt.compare(password, u.password)) {
-        return res.json({ success: true, isAdmin: u.isAdmin });
+        const token = jwt.sign({ id: u._id, isAdmin: u.isAdmin }, process.env.JWT_SECRET, { expiresIn: '2h' });
+        return res.json({ success: true, isAdmin: u.isAdmin, token });
       }
     }
     res.json({ success: false });
   } catch (err) {
     res.status(500).json({ success: false, message: 'שגיאת שרת' });
+  }
+});
+
+// שמירת חדר חדש - רק למנהל, לפי token
+app.post('/api/rooms', async (req, res) => {
+  let user;
+  try {
+    user = jwt.verify(req.headers.authorization, process.env.JWT_SECRET);
+  } catch {
+    return res.status(401).json({ message: 'אין הרשאה' });
+  }
+  if (!user.isAdmin) return res.status(403).json({ message: 'אין הרשאה' });
+  try {
+    const { name, notes, hints, puzzles, puzzleType, html, css } = req.body;
+    const last = await Room.findOne().sort({ order: -1 });
+    const order = (last?.order ?? 0) + 1;
+    const room = await Room.create({ order, name, notes, hints, puzzles, puzzleType, html, css });
+    res.status(201).json(room);
+  } catch {
+    res.status(400).json({ message: 'חדר לא תקין' });
+  }
+});
+
+// ===== תוספת שלב 10: חיבור לסוכן וטבלת לוגים =====
+
+const PYTHON_URL = process.env.PYTHON_URL || 'http://127.0.0.1:8000';
+
+const logSchema = new mongoose.Schema({
+  trace_id: String,
+  user_id: String,
+  feature: String,
+  model: String,
+  input_tokens: Number,
+  output_tokens: Number,
+  cost_usd: Number,
+  model_calls: Number,
+  tool_calls: Number,
+  latency_ms: Number,
+  status: String,
+  error_message: String,
+}, { timestamps: true });
+const Log = mongoose.model('Log', logSchema, 'agentLogs');
+
+// בודק את ה-token ושומר את המשתמש ב-req.user
+function auth(req, res, next) {
+  try {
+    req.user = jwt.verify(req.headers.authorization, process.env.JWT_SECRET);
+    next();
+  } catch {
+    res.status(401).json({ message: 'אין הרשאה' });
+  }
+}
+
+// מעביר בקשה לשרת הפייתון ומחזיר את התשובה
+async function callAgent(path, req, res) {
+  try {
+    const response = await fetch(PYTHON_URL + path, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-User-Id': req.user.id,
+        'X-Role': req.user.isAdmin ? 'admin' : 'player',
+        'Authorization': req.headers.authorization,
+      },
+      body: JSON.stringify(req.body),
+    });
+    res.status(response.status).json(await response.json());
+  } catch {
+    res.status(503).json({ message: 'הסוכן אינו זמין כרגע' });
+  }
+}
+
+app.post('/api/agent/chat', auth, (req, res) => callAgent('/chat', req, res));
+app.post('/api/agent/confirm', auth, (req, res) => callAgent('/confirm', req, res));
+
+// שמירת לוג - רק לשרת הפייתון, לפי מפתח משותף
+app.post('/api/logs', async (req, res) => {
+  if (!process.env.AGENT_KEY || req.headers['x-agent-key'] !== process.env.AGENT_KEY) {
+    return res.status(403).json({ message: 'אין הרשאה' });
+  }
+  try {
+    await Log.create(req.body);
+    res.status(201).json({ success: true });
+  } catch {
+    res.status(400).json({ message: 'לוג לא תקין' });
+  }
+});
+
+// שליפת לוגים - רק למנהל
+app.get('/api/logs', auth, async (req, res) => {
+  if (!req.user.isAdmin) return res.status(403).json({ message: 'אין הרשאה' });
+  try {
+    res.json(await Log.find().sort({ createdAt: -1 }));
+  } catch {
+    res.status(500).json({ message: 'שגיאת שרת' });
+  }
+});
+
+// כמה פניות היו היום למשתמש - רק לשרת הפייתון
+app.get('/api/logs/count/:userId', async (req, res) => {
+  if (!process.env.AGENT_KEY || req.headers['x-agent-key'] !== process.env.AGENT_KEY) {
+    return res.status(403).json({ message: 'אין הרשאה' });
+  }
+  try {
+    const start = new Date();
+    start.setHours(0, 0, 0, 0);
+    const count = await Log.countDocuments({ user_id: req.params.userId, createdAt: { $gte: start } });
+    res.json({ count });
+  } catch {
+    res.status(500).json({ message: 'שגיאת שרת' });
   }
 });
 

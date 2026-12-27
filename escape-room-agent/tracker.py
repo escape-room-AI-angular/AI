@@ -1,12 +1,18 @@
+import os
 import time
 import uuid
-import json
-import os
-from datetime import date
+import httpx
 
+SERVER = "http://localhost:3000"
 PRICE_IN = 0.15
 PRICE_OUT = 0.60
 DAILY_LIMIT = 20
+
+
+def agent_headers():
+    return {"x-agent-key": os.getenv("AGENT_KEY", "")}
+
+
 class UserTracker:
     def __init__(self, feature, user_id):
         self.feature = feature
@@ -18,7 +24,6 @@ class UserTracker:
         self.tool_calls = 0
         self.model = ""
         self.start = time.time()
-
 
     def add_response(self, response):
         self.model = response.model
@@ -40,15 +45,18 @@ class UserTracker:
             "latency_ms": int((time.time() - self.start) * 1000),
             "status": status, "error_message": error,
         }
-        os.makedirs("logs", exist_ok=True)
-        with open(f"logs/{date.today()}.jsonl", "a", encoding="utf-8") as f:
-            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        try:
+            httpx.post(f"{SERVER}/api/logs", json=row, headers=agent_headers(), timeout=5)
+        except httpx.HTTPError:
+            pass
+
 
 def over_quota(user_id):
-    path = f"logs/{date.today()}.jsonl"
-    if not os.path.exists(path):
+    try:
+        response = httpx.get(f"{SERVER}/api/logs/count/{user_id}", headers=agent_headers(), timeout=5)
+        response.raise_for_status()
+        return response.json()["count"] >= DAILY_LIMIT
+    except httpx.HTTPError:
         return False
-    with open(path, encoding="utf-8") as f:
-        count = sum(1 for line in f if json.loads(line)["user_id"] == user_id)
-    return count >= DAILY_LIMIT
+
 
