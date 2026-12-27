@@ -25,6 +25,9 @@ export class Rooms {
     ]);
 
 
+    // *** נוסף: באילו חדרים כבר האירו חפץ ***
+    readonly spotlightRooms = new Set<number>();
+
     hints() {
         const shown = this.shownHints();
         const next = this.currentRoom().hints[shown.length];
@@ -53,6 +56,7 @@ export class Rooms {
         this.hintsByRoom.set({});
         this.notesByRoom.set({});
         this.finished.set(false);
+        this.spotlightRooms.clear(); // *** נוסף ***
 
     }
 }

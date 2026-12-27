@@ -54,6 +54,7 @@ def draft_room(state, tracker):
                          "Format the room draft above into the required structure. "
                          "Keep the content as written.",
             input=input_list, text_format=RoomDraft)
+        print("MODEL SAID:", response.output_text)
         tracker.add_response(final)
         if final.output_parsed:
             return {"draft": final.output_parsed.model_dump()}

@@ -17,7 +17,7 @@ import { Router } from '@angular/router';
 export class LoginComponent {
   logInService = inject(LogInService);
   private router = inject(Router);
-    showPassword = signal(false);
+  showPassword = signal(false);
   userLogIn = new FormGroup({
     "username": new FormControl('', [Validators.required, Validators.minLength(2)]),
     "password": new FormControl('', [Validators.required, Validators.minLength(8)]),
@@ -30,17 +30,16 @@ export class LoginComponent {
       return;
     }
     this.logInService.login(username!, password!).subscribe({
-     next: (res) => {
-  this.logInService.deatalseUser.set({ username: username, password: password, isAdmin: res.isAdmin });
-
-  if (res.success && res.isAdmin) {
-    this.router.navigate(['/admin']);
-  } else if (res.success) {
-    this.router.navigate(['/game']);
-  } else {
-    this.router.navigate(['/register']);
-  }
-},
+      next: (res) => {
+        this.logInService.deatalseUser.set({ username: username, password: password, isAdmin: res.isAdmin, token: res.token });
+        if (res.success && res.isAdmin) {
+          this.router.navigate(['/admin']);
+        } else if (res.success) {
+          this.router.navigate(['/game']);
+        } else {
+          this.router.navigate(['/register']);
+        }
+      },
       error: (err) => console.error('שגיאת שרת', err),
     });
 
@@ -48,7 +47,7 @@ export class LoginComponent {
   togglePassword() {
     this.showPassword.update(v => !v);
   }
- goToRegister() {
-  this.router.navigate(['/register']);
-}
+  goToRegister() {
+    this.router.navigate(['/register']);
+  }
 }

@@ -1,0 +1,2 @@
+<iframe #frame sandbox="allow-same-origin" title="החדר" [srcdoc]="page()" (load)="connect(frame)"></iframe>
+<button type="button" (click)="openPuzzle.emit()">פתיחת החידה</button>

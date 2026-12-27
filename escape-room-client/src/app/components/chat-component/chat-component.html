@@ -1,0 +1,32 @@
+@if (loginService.deatalseUser()?.token) {
+  <button class="chat-toggle" type="button" (click)="toggle()">סוכן</button>
+  @if (open()) {
+    @if (draft(); as room) {
+      <div class="preview">
+        <h3>{{ room.name }}</h3>
+        <iframe sandbox="" title="תצוגת החדר" [srcdoc]="preview()"></iframe>
+        <p><b>פתקים:</b></p>
+        <ul>@for (n of room.notes; track $index) { <li>{{ n }}</li> }</ul>
+        <p><b>רמזים:</b></p>
+        <ul>@for (h of room.hints; track $index) { <li>{{ h }}</li> }</ul>
+        <p><b>תשובה:</b> {{ room.puzzles }}</p>
+      </div>
+    }
+    <div class="chat">
+      <div class="list">
+        @for (m of messages(); track $index) {
+          <p><b>{{ m.from }}:</b> {{ m.text }}</p>
+        }
+        @if (busy()) { <p>רגע, חושב...</p> }
+      </div>
+      @if (approvalId()) {
+        <button type="button" (click)="approve(true)">אישור</button>
+        <!-- *** שונה: במקום הכפתור 'תיקון לפי הטקסט' *** -->
+        <p>לתיקון: פשוט לכתוב ולשלוח.</p>
+        <button type="button" (click)="approve(false)">ביטול</button>
+      }
+      <input #box type="text" (keyup.enter)="send(box.value); box.value = ''">
+      <button type="button" [disabled]="busy()" (click)="send(box.value); box.value = ''">שליחה</button>
+    </div>
+  }
+}

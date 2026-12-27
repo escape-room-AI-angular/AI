@@ -35,6 +35,7 @@ The input is JSON data from the application: the fields "notes" and "hints".
 Return a short summary of these fields in Hebrew, for display in the application interface.
 Use only the data in the input. Do not add new information.
 Address the user directly. Never mention field names or JSON.
+Never reveal the solution, any digit of the code, or any switch position, and do not quote note texts. Only say how far the player got and where to look.
 """
 
 

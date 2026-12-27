@@ -52,6 +52,14 @@
       (openPuzzle)="puzzleOpen.set(true)">
     </app-room2>
   }
+    @default {
+      <app-ai-room-component
+        [html]="roomService.currentRoom().html ?? ''"
+        [css]="roomService.currentRoom().css ?? ''"
+        (note)="roomService.findNote($event)"
+        (openPuzzle)="puzzleOpen.set(true)">
+      </app-ai-room-component>
+    }
   }
 
   <div class="tint"></div>
