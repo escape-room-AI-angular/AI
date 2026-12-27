@@ -1,0 +1,1 @@
+{"trace_id": "134395f0-276e-4f1c-a480-51b52bf6c08a", "user_id": "bar", "feature": "chat", "model": "SAI2", "input_tokens": 8068, "output_tokens": 16, "cost_usd": 0.0012198, "model_calls": 1, "tool_calls": 0, "latency_ms": 3485, "status": "ok", "error_message": null}
