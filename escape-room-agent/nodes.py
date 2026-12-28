@@ -52,6 +52,7 @@ def say(situation, tracker, fallback):
 
 
 def classifier(state, tracker):
+    tracker.step("קורא את הבקשה...")  # ***
     response = client.responses.parse(
         model=MODEL, instructions=CLASSIFIER_PROMPT,
         input=state["message"], text_format=ClassifierOutput)
@@ -199,11 +200,13 @@ def switch_riddle(content, request, feedback, tracker):
 def draft_room(state, tracker):
     previous = state.get("draft")
     attempt_state = dict(state)
-    for _ in range(4):  # ***
+    for attempt in range(4):  # ***
+        tracker.step("מתקן את החידה..." if attempt else "כותב את תוכן החדר...")  # ***
         result = build_room(attempt_state, tracker)
         if "missing" in result:
             return result
         content = result["draft"]
+        tracker.step("בודק שהחידה פתירה...")  # ***
         # חידה שלא השתנתה (תיקון עיצוב בלבד) כבר נבדקה
         if previous and content["notes"] == previous["notes"] and content["puzzles"] == previous["puzzles"]:
             solved, report = content["puzzles"], ""
@@ -225,6 +228,7 @@ def draft_room(state, tracker):
     else:
         return {"failed": True}
 
+    tracker.step("מצייר את החדר...")  # ***
     drawing = draw_room(content, state.get("feedback", ""), tracker)
     if not drawing:
         return {"failed": True}
@@ -302,6 +306,7 @@ def build_room(state, tracker):
     raise RuntimeError("The model did not return a room")
 
 def summarize(state, tracker):
+    tracker.step("מסכם את מה שמצאת...")  # ***
     found = {"notes": state["context"]["notes"], "hints": state["context"]["hints"]}
     if not found["notes"] and not found["hints"]:
         return {"summary": say("The player has not found any note or hint yet.", tracker,
@@ -314,6 +319,7 @@ def summarize(state, tracker):
 
 
 def spotlight(state, tracker):
+    tracker.step("מחפש איזה חפץ להאיר...")  # ***
     context = state["context"]
     # *** נוסף: בלי חפצים אין מה להאיר ***
     if not context["visible_ids"]:

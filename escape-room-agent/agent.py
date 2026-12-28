@@ -3,15 +3,20 @@ from nodes import classifier, draft_room, summarize, spotlight, say  # ***
 from admin import save_room
 
 PENDING = {}
-WAITING = {}  # בקשות לחדר שחסרים בהן פרטים, לפי משתמש
 
 
 def run_agent(state, tracker):
-    previous = WAITING.pop(state["user_id"], None)
-    if previous:
-        state["message"] = previous + "\n" + state["message"]
+    # *** נוסף: המסווג מקבל גם את ההודעות הקודמות ***
+    message = state["message"]
+    history = state.get("history", [])
+    if history:
+        lines = "\n".join("%s: %s" % ("user" if m["from"] == "אני" else "agent", m["text"]) for m in history)
+        state["message"] = "<history>\n%s\n</history>\nLast message: %s" % (lines, message)
 
     state |= classifier(state, tracker)
+
+    # *** נוסף: לבניית חדר מצרפים את ההודעות הקודמות של המשתמש, כדי שהפרטים לא יאבדו ***
+    state["message"] = "\n".join([m["text"] for m in history if m["from"] == "אני"] + [message])
 
     if state["confidence"] < 0.5 or state["category"] == "other":
         return {"reply": say("The request is off topic. You can build a room or help a stuck player.",
@@ -26,7 +31,6 @@ def run_agent(state, tracker):
             return {"reply": say("Building a room with a solvable riddle failed. Ask to try again.", tracker,
                                  "לא הצלחתי לבנות חידה תקינה, נסו שוב."), "actions": []}
         if state.get("missing"):
-            WAITING[state["user_id"]] = state["message"]
             return {"reply": state["missing"], "actions": []}
         reply = say("The new room draft is ready. Ask to approve it or to request a change.",
                     tracker, "הנה החדר. לאשר, או לבקש תיקון?")  # ***

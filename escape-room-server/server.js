@@ -1,5 +1,7 @@
 import 'dotenv/config';
 import express from 'express';
+import { Readable } from 'stream'; // *** נוסף ***
+import { pipeline } from 'stream/promises'; // *** נוסף ***
 import cors from 'cors';
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
@@ -246,6 +248,31 @@ async function callAgent(path, req, res) {
 
 app.post('/api/agent/chat', auth, (req, res) => callAgent('/chat', req, res));
 app.post('/api/agent/confirm', auth, (req, res) => callAgent('/confirm', req, res));
+
+// *** נוסף: מעביר את עדכוני הסוכן לדפדפן מיד כשהם מגיעים ***
+async function streamAgent(path, req, res) {
+  try {
+    const response = await fetch(PYTHON_URL + path, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-User-Id': req.user.id,
+        'X-Role': req.user.isAdmin ? 'admin' : 'player',
+        'Authorization': req.headers.authorization,
+      },
+      body: JSON.stringify(req.body),
+    });
+    res.status(response.status);
+    res.setHeader('Content-Type', response.headers.get('content-type'));
+    await pipeline(Readable.fromWeb(response.body), res);
+  } catch {
+    if (res.headersSent) return res.end();
+    res.status(503).json({ message: 'הסוכן אינו זמין כרגע' });
+  }
+}
+
+app.post('/api/agent/chat/stream', auth, (req, res) => streamAgent('/chat/stream', req, res));
+app.post('/api/agent/confirm/stream', auth, (req, res) => streamAgent('/confirm/stream', req, res));
 
 // שמירת לוג - רק לשרת הפייתון, לפי מפתח משותף
 app.post('/api/logs', async (req, res) => {

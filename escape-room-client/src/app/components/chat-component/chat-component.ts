@@ -18,6 +18,7 @@ export class ChatComponent {
 
   open = signal(false);
   busy = signal(false);
+  step = signal(''); // *** נוסף: מה הסוכן עושה עכשיו ***
   messages = signal<{ from: string; text: string }[]>([]);
   approvalId = signal<string | null>(null);
   // פרטי החדר שמחכה לאישור, והציור שלו
@@ -39,6 +40,7 @@ export class ChatComponent {
     effect(() => {
       this.messages();
       this.busy();
+      this.step(); // ***
       const el = this.list()?.nativeElement;
       if (el) setTimeout(() => (el.scrollTop = el.scrollHeight));
     });
@@ -86,6 +88,7 @@ export class ChatComponent {
     this.session++;
     this.open.set(false);
     this.busy.set(false);
+    this.step.set(''); // ***
     this.messages.set([]);
     this.approvalId.set(null);
     this.showDraft(null);
@@ -98,6 +101,7 @@ export class ChatComponent {
   send(text: string) {
     // *** שונה: נוסף this.busy() כדי לא לשלוח פעמיים ***
     if (!text.trim() || this.busy()) return;
+    const history = this.messages().slice(-6); // *** נוסף: ההודעות הקודמות בצ'אט ***
     this.add('אני', text);
     // *** נוסף ***
     // כשחדר מחכה לאישור, כל טקסט חופשי הוא בקשת תיקון שלו
@@ -105,7 +109,7 @@ export class ChatComponent {
       this.approve(false, text);
       return;
     }
-    this.handle(this.agent.send(text, this.pageContext()));
+    this.handle(this.agent.send(text, this.pageContext(), history, this.stepUpdater())); // ***
   }
 
   approve(approved: boolean, feedback = '') {
@@ -121,7 +125,7 @@ export class ChatComponent {
     this.approvalId.set(null);
     this.showDraft(null);
     // אם הבקשה נכשלה, מחזירים את החדר כדי שאפשר יהיה לנסות שוב
-    this.handle(this.agent.confirm(id, approved, feedback), () => {
+    this.handle(this.agent.confirm(id, approved, feedback, this.stepUpdater()), () => { // ***
       this.approvalId.set(id);
       this.showDraft(draft);
     });
@@ -143,6 +147,15 @@ export class ChatComponent {
       onError?.(); // *** נוסף ***
     }
     this.busy.set(false);
+    this.step.set(''); // ***
+  }
+
+  // *** נוסף: עדכון שמגיע אחרי שהמשתמש התחלף לא מוצג ***
+  private stepUpdater() {
+    const session = this.session;
+    return (text: string) => {
+      if (session === this.session) this.step.set(text);
+    };
   }
 
   private showDraft(draft: any) {

@@ -50,6 +50,10 @@
           <p class="msg" [class.mine]="m.from === 'אני'">{{ m.text }}</p>
         }
         @if (busy()) {
+          <!-- *** נוסף: שלב העבודה הנוכחי *** -->
+          @if (step()) {
+            <p class="msg">{{ step() }}</p>
+          }
           <p class="msg typing"><i></i><i></i><i></i></p>
         }
       </div>

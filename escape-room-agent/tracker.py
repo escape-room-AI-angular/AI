@@ -24,6 +24,12 @@ class UserTracker:
         self.tool_calls = 0
         self.model = ""
         self.start = time.time()
+        self.on_step = None  # *** נוסף: מי שמקבל עדכוני התקדמות ***
+
+    # *** נוסף: מדווח מה הסוכן עושה עכשיו ***
+    def step(self, text):
+        if self.on_step:
+            self.on_step(text)
 
     def add_response(self, response):
         self.model = response.model

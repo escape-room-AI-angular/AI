@@ -16,27 +16,27 @@ def run_tool(name, args):
     return json.dumps(result, ensure_ascii=False)
 
 
-def react_loop(tracker, instructions, input_list, tools):
-    actions = []
-    for _ in range(5):
-        response = client.responses.create(
-            model=MODEL, instructions=instructions, input=input_list, tools=tools)
-        tracker.add_response(response)
-        input_list += response.output
-        calls = [item for item in response.output if item.type == "function_call"]
-        if not calls:
-            return response.output_text, actions
-        for call in calls:
-            tracker.add_tool_call()
-            args = json.loads(call.arguments)
-            if call.name in CLIENT_TOOLS:
-                actions.append({"type": call.name, **args})
-                result = json.dumps({"status": "done"})
-            else:
-                result = run_tool(call.name, args)
-            input_list.append({"type": "function_call_output",
-                               "call_id": call.call_id, "output": result})
-    return "Reached step limit.", actions
+# def react_loop(tracker, instructions, input_list, tools):
+#     actions = []
+#     for _ in range(5):
+#         response = client.responses.create(
+#             model=MODEL, instructions=instructions, input=input_list, tools=tools)
+#         tracker.add_response(response)
+#         input_list += response.output
+#         calls = [item for item in response.output if item.type == "function_call"]
+#         if not calls:
+#             return response.output_text, actions
+#         for call in calls:
+#             tracker.add_tool_call()
+#             args = json.loads(call.arguments)
+#             if call.name in CLIENT_TOOLS:
+#                 actions.append({"type": call.name, **args})
+#                 result = json.dumps({"status": "done"})
+#             else:
+#                 result = run_tool(call.name, args)
+#             input_list.append({"type": "function_call_output",
+#                                "call_id": call.call_id, "output": result})
+#     return "Reached step limit.", actions
 
 
 
