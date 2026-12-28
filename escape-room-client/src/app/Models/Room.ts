@@ -1,4 +1,5 @@
 export interface Room {
+    order?: number; // *** נוסף ***
     name: string;
     hints: string[];
     notes: string[];

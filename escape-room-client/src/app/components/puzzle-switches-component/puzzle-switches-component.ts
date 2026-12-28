@@ -1,4 +1,5 @@
-import { Component, EventEmitter, Input, Output, signal } from '@angular/core';
+import { Component, EventEmitter, inject, Output, signal } from '@angular/core'; // ***
+import { Rooms } from '../../services/rooms/rooms'; // ***
 
 @Component({
   selector: 'app-puzzle-switches-component',
@@ -6,7 +7,7 @@ import { Component, EventEmitter, Input, Output, signal } from '@angular/core';
   styleUrl: './puzzle-switches-component.css',
 })
 export class PuzzleSwitchesComponent {
-  @Input() answer = '';                         
+  private roomService = inject(Rooms); // ***
   @Output() solved = new EventEmitter<void>();  
   @Output() closed = new EventEmitter<void>();  
 
@@ -18,10 +19,16 @@ export class PuzzleSwitchesComponent {
   }
 
   run() {
-    if (this.switches().join('') === this.answer) {
-      this.solved.emit();
-    } else {
-      this.message.set('ההגדרה לא נכונה. מישהו השאיר רמזים בחדר.');
-    }
+    // *** הבדיקה נעשית בשרת ***
+    this.roomService.checkAnswer(this.switches().join('')).subscribe({
+      next: res => {
+        if (res.correct) {
+          this.solved.emit();
+        } else {
+          this.message.set('ההגדרה לא נכונה. מישהו השאיר רמזים בחדר.');
+        }
+      },
+      error: () => this.message.set('אין תקשורת עם השרת. נסו שוב.'),
+    });
   }
 }

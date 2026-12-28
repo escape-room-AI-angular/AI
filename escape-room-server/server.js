@@ -109,8 +109,18 @@ app.get('/api/settings', async (req, res) => {
 });
 
 app.get('/api/rooms', async (req, res) => {
-  const rooms = await Room.find().sort({ order: 1 });
+  const rooms = await Room.find({}, { puzzles: 0 }).sort({ order: 1 }); // *** בלי התשובות ***
   res.json(rooms);
+});
+
+// *** נוסף: בדיקת ניחוש בשרת. מוחזר רק נכון או לא נכון ***
+app.post('/api/rooms/:order/check', async (req, res) => {
+  try {
+    const room = await Room.findOne({ order: req.params.order });
+    res.json({ correct: !!room && room.puzzles === req.body.guess });
+  } catch {
+    res.status(500).json({ message: 'שגיאת שרת' });
+  }
 });
 
 app.post('/api/register', async (req, res) => {

@@ -11,6 +11,39 @@ class RoomDraft(BaseModel):
     css: str = Field(description="the style from the room")
 
 
+# *** נוסף: תוכן החדר בלי הציור. הציור נעשה בשלב נפרד ***
+class RoomContent(BaseModel):
+    name: str = Field(description="the name of the room")
+    notes: list[str] = Field(description="the notes from the room")
+    hints: list[str] = Field(description="the hints from the room")
+    puzzles: str = Field(description="the answer of the puzzle")
+    puzzleType: Literal["code", "switches"] = Field(description="the puzzleType from the room")
+    objects: list[str] = Field(description="one Hebrew object name for every note, in order")
+
+
+# *** נוסף: כלל בחידת מתגים, בעברית לשחקן ובצורה לוגית לקוד ***
+class SwitchRule(BaseModel):
+    note: str = Field(description="Hebrew note for the player")
+    logic: str = Field(description="the same rule as a boolean expression over s1..s5")
+    hint: str = Field(description="Hebrew hint")
+    object: str = Field(description="Hebrew object name that holds the note")
+
+
+class SwitchRiddle(BaseModel):
+    rules: list[SwitchRule]
+
+
+# *** נוסף: סיפור לכלל שהקוד הגריל ***
+class StoryNote(BaseModel):
+    note: str = Field(description="Hebrew note for the player")
+    hint: str = Field(description="Hebrew hint")
+    object: str = Field(description="Hebrew object name that holds the note")
+
+
+class Story(BaseModel):
+    notes: list[StoryNote]
+
+
 class Action(BaseModel):
     type: Literal["highlight"]
     target: str

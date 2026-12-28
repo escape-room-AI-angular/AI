@@ -1,2 +1,19 @@
 <iframe #frame sandbox="allow-same-origin" title="החדר" [srcdoc]="page()" (load)="connect(frame)"></iframe>
-<button type="button" (click)="openPuzzle.emit()">פתיחת החידה</button>
+
+<!-- *** כפתור רק בחדר ישן שאין בו חפץ לחידה *** -->
+@if (!hasPuzzle()) {
+  <button type="button" class="open" (click)="openPuzzle.emit()">פתיחת החידה</button>
+}
+
+<!-- *** חלונית הפתק *** -->
+@if (opened(); as note) {
+  <div class="mdl">
+    <div class="scrim" (click)="opened.set(null)"></div>
+    <div class="mc" role="dialog" aria-modal="true" [attr.aria-label]="note.title">
+      <button type="button" class="x" aria-label="סגירה" (click)="opened.set(null)">✕</button>
+      <div class="kicker">פתק</div>
+      <h3>{{ note.title }}</h3>
+      <div class="paper">{{ note.text }}</div>
+    </div>
+  </div>
+}

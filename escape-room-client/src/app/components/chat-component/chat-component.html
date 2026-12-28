@@ -1,5 +1,27 @@
 @if (loginService.deatalseUser()?.token) {
-  <button class="chat-toggle" type="button" (click)="toggle()">סוכן</button>
+  @if (!open()) {
+    <i class="ring"></i>
+    <i class="ring r2"></i>
+    <i class="bub b1"></i>
+    <i class="bub b2"></i>
+    <i class="bub b3"></i>
+  }
+
+  <button class="chat-toggle" type="button" (click)="toggle()" aria-label="צ'אט">
+    @if (open()) {
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    } @else {
+      <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z" /><path d="M9 12h.01M13 12h.01M17 12h.01" /></svg>
+    }
+  </button>
+
+  @if (!open()) {
+    <button class="say" type="button" (click)="toggle()">
+      <b>תקועים במעמקים?</b>
+      <span>שלחו אות, ונעזור לכם לעלות.</span>
+    </button>
+  }
+
   @if (open()) {
     @if (draft(); as room) {
       <div class="preview">
@@ -12,21 +34,40 @@
         <p><b>תשובה:</b> {{ room.puzzles }}</p>
       </div>
     }
+
     <div class="chat">
-      <div class="list">
-        @for (m of messages(); track $index) {
-          <p><b>{{ m.from }}:</b> {{ m.text }}</p>
+      <header class="head">
+        <span class="dot"></span>
+        <span>צ'אט עזרה</span>
+      </header>
+
+      <!-- *** נוסף #list, לגלילה אוטומטית *** -->
+      <div class="list" #list>
+        @if (messages().length === 0) {
+          <p class="empty">שלום! במה אפשר לעזור?</p>
         }
-        @if (busy()) { <p>רגע, חושב...</p> }
+        @for (m of messages(); track $index) {
+          <p class="msg" [class.mine]="m.from === 'אני'">{{ m.text }}</p>
+        }
+        @if (busy()) {
+          <p class="msg typing"><i></i><i></i><i></i></p>
+        }
       </div>
+
       @if (approvalId()) {
-        <button type="button" (click)="approve(true)">אישור</button>
-        <!-- *** שונה: במקום הכפתור 'תיקון לפי הטקסט' *** -->
-        <p>לתיקון: פשוט לכתוב ולשלוח.</p>
-        <button type="button" (click)="approve(false)">ביטול</button>
+        <div class="approval">
+          <button class="yes" type="button" (click)="approve(true)">אישור</button>
+          <button class="no" type="button" (click)="approve(false)">ביטול</button>
+          <small>לתיקון: פשוט לכתוב ולשלוח.</small>
+        </div>
       }
-      <input #box type="text" (keyup.enter)="send(box.value); box.value = ''">
-      <button type="button" [disabled]="busy()" (click)="send(box.value); box.value = ''">שליחה</button>
+
+      <div class="input-row">
+        <input #box type="text" placeholder="כתבו הודעה..." (keyup.enter)="send(box.value); box.value = ''">
+        <button class="send" type="button" aria-label="שליחה" [disabled]="busy()" (click)="send(box.value); box.value = ''">
+          <svg viewBox="0 0 24 24"><path d="M20 4L3 11l7 3 3 7 7-17z" /></svg>
+        </button>
+      </div>
     </div>
   }
 }

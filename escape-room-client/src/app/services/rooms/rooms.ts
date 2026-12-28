@@ -37,6 +37,12 @@ export class Rooms {
     }
 
 
+    // *** נוסף: שולח את הניחוש לשרת, והשרת בודק אותו ***
+    checkAnswer(guess: string) {
+        return this.http.post<{ correct: boolean }>(
+            `http://localhost:3000/api/rooms/${this.currentRoom().order}/check`, { guess });
+    }
+
     findNote(i: number) {
         const note = this.currentRoom().notes[i];
         const found = this.notesByRoom()[this.roomNumber()] ?? [];

@@ -1,5 +1,6 @@
-import { Component, EventEmitter, Input, Output, signal } from '@angular/core';
+import { Component, EventEmitter, inject, Output, signal } from '@angular/core'; // ***
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Rooms } from '../../services/rooms/rooms'; // ***
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -8,7 +9,7 @@ import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
   templateUrl: './puzzle-code-component.html',
 })
 export class PuzzleCodeComponent {
-  @Input() answer = '';                          
+  private roomService = inject(Rooms); // ***
   @Output() solved = new EventEmitter<void>();   
   @Output() closed = new EventEmitter<void>();   
   message = signal('');
@@ -16,10 +17,16 @@ export class PuzzleCodeComponent {
 
   
   run() {
-    if (this.code.value === this.answer) {
-      this.solved.emit();
-    } else {
-            this.message.set('ההגדרה לא נכונה. מישהו השאיר רמזים בחדר.');
-    }
+    // *** הבדיקה נעשית בשרת ***
+    this.roomService.checkAnswer(this.code.value ?? '').subscribe({
+      next: res => {
+        if (res.correct) {
+          this.solved.emit();
+        } else {
+          this.message.set('ההגדרה לא נכונה. מישהו השאיר רמזים בחדר.');
+        }
+      },
+      error: () => this.message.set('אין תקשורת עם השרת. נסו שוב.'),
+    });
   }
 }

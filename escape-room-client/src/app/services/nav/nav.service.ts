@@ -1,10 +1,12 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { SettingsService } from '../settings/settings';
+import { LogInService } from '../login/login.service'; // ***
 
 @Injectable({ providedIn: 'root' })
 export class NavService {
     private router = inject(Router);
+    private loginService = inject(LogInService); // ***
     private audio = new Audio('audio/ambience_dread.wav');
     readonly soundOn = signal(true);
     readonly totalTime = inject(SettingsService).totalTime;
@@ -68,7 +70,8 @@ export class NavService {
     exitGame() {
         this.stopSound();
         this.stopTimer();
-        this.router.navigate(['/home']);
+        // *** יציאה מנתקת את המשתמש, אחרי שמסך המשחק כבר נסגר ***
+        this.router.navigate(['/home']).then(() => this.loginService.deatalseUser.set(null));
         this.reset();
     }
 

@@ -1,5 +1,6 @@
-import { Component, EventEmitter, Output, computed, inject, input } from '@angular/core';
+import { Component, EventEmitter, Output, computed, inject, input, signal } from '@angular/core'; // ***
 import { DomSanitizer } from '@angular/platform-browser';
+import { roomPage } from './room-page'; // ***
 
 // מציג חדר שהסוכן בנה, ומחבר את הלחיצות בתוכו למשחק
 @Component({
@@ -15,9 +16,12 @@ export class AiRoomComponent {
   @Output() openPuzzle = new EventEmitter<void>();
 
   // sandbox בלי allow-scripts: שום קוד שבא מהחדר לא רץ
-  page = computed(() => this.sanitizer.bypassSecurityTrustHtml(
-    `<style>body{margin:0;overflow:hidden}[data-note],[data-puzzle]{cursor:pointer}</style>` +
-    `<style>${this.css()}</style>${this.html()}`));
+  page = computed(() => this.sanitizer.bypassSecurityTrustHtml(roomPage(this.html(), this.css()))); // ***
+
+  // *** נוסף: חלונית הפתק, וכפתור חידה רק בחדר ישן שאין בו חפץ לחידה ***
+  notes = input<string[]>([]);
+  opened = signal<{ title: string; text: string } | null>(null);
+  hasPuzzle = computed(() => this.html().includes('data-puzzle'));
 
   connect(frame: HTMLIFrameElement) {
     // הפנס ממשיך לעקוב אחרי העכבר גם כשהוא מעל החדר
@@ -30,7 +34,12 @@ export class AiRoomComponent {
       event.preventDefault();
       const target = event.target as Element;
       const noteEl = target.closest('[data-note]');
-      if (noteEl) this.note.emit(Number(noteEl.getAttribute('data-note')));
+      if (noteEl) {
+        const i = Number(noteEl.getAttribute('data-note'));
+        this.note.emit(i);
+        const text = this.notes()[i]; // ***
+        if (text) this.opened.set({ title: noteEl.getAttribute('aria-label') ?? 'פתק', text }); // ***
+      }
       if (target.closest('[data-puzzle]')) this.openPuzzle.emit();
     });
   }

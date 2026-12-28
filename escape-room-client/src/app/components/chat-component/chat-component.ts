@@ -1,8 +1,9 @@
-import { Component, effect, inject, signal } /* *** נוסף effect *** */ from '@angular/core';
+import { Component, effect, ElementRef, inject, signal, untracked, viewChild } /* *** נוסף effect, ElementRef, untracked, viewChild *** */ from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { AgentReply, AgentService } from '../../services/agent/agent.service';
 import { LogInService } from '../../services/login/login.service';
 import { Rooms } from '../../services/rooms/rooms';
+import { roomPage } from '../ai-room-component/room-page'; // ***
 
 @Component({
   selector: 'app-chat-component',
@@ -24,22 +25,70 @@ export class ChatComponent {
   preview = signal<SafeHtml | null>(null);
 
   // *** נוסף: כשהסוכן בוחר חפץ, מאירים אותו ***
+  private list = viewChild<ElementRef<HTMLElement>>('list'); // ***
+
+  private session = 0; // *** גדל בכל פעם שהמשתמש מתחלף ***
+
   constructor() {
+    // *** נוסף: כשמשתמש יוצא או נכנס משתמש אחר, הצ'אט מתנקה ***
+    effect(() => {
+      this.loginService.deatalseUser();
+      untracked(() => this.clear());
+    });
+    // *** נוסף: קופצים להודעה האחרונה ***
+    effect(() => {
+      this.messages();
+      this.busy();
+      const el = this.list()?.nativeElement;
+      if (el) setTimeout(() => (el.scrollTop = el.scrollHeight));
+    });
     effect(() => {
       const id = this.agent.highlightTarget();
-      if (id) setTimeout(() => this.highlight(id));
+      if (id) setTimeout(() => {
+        this.highlight(id);
+        this.agent.highlightTarget.set(null); // *** איפוס, כדי שאותו שם בחדר הבא יואר גם הוא ***
+      });
     });
   }
 
+  // *** נוסף: החפצים בחדר שהסוכן בנה נמצאים בתוך iframe ***
+  private aiObjects() {
+    const frame = document.querySelector<HTMLIFrameElement>('app-ai-room-component iframe');
+    return Array.from(frame?.contentDocument?.querySelectorAll<HTMLElement>('[data-note]') ?? []);
+  }
+
   private highlight(id: string) {
-    const el = document.querySelector<HTMLElement>('.' + id);
+    // *** שונה: טיפול גם בחדר שהסוכן בנה ***
+    const inAiRoom = id.startsWith('hit-ai-');
+    const el = inAiRoom
+      ? this.aiObjects().find(o => 'hit-ai-' + o.getAttribute('data-note') === id)
+      : document.querySelector<HTMLElement>('.' + id);
     if (!el) return;
+    this.open.set(false); // *** הצ'אט נסגר, כדי שלא יסתיר את החפץ המואר ***
     this.rooms.spotlightRooms.add(this.rooms.roomNumber());
-    el.style.zIndex = '5'; // מעל שכבת החושך
+    if (inAiRoom) {
+      // *** מזיזים את הפנס אל החפץ, כדי שיראו אותו בחושך ***
+      const stage = document.querySelector<HTMLElement>('.stage');
+      const box = el.getBoundingClientRect();
+      stage?.style.setProperty('--mx', box.left + box.width / 2 + 'px');
+      stage?.style.setProperty('--my', box.top + box.height / 2 + 'px');
+    } else {
+      el.style.zIndex = '5'; // מעל שכבת החושך
+    }
     el.animate(
       [{ boxShadow: '0 0 0 0 transparent' }, { boxShadow: '0 0 25px 12px #ffd54a' }, { boxShadow: '0 0 0 0 transparent' }],
       { duration: 1200, iterations: 5 },
-    ).onfinish = () => (el.style.zIndex = '');
+    ).onfinish = () => { if (!inAiRoom) el.style.zIndex = ''; };
+  }
+
+  // *** נוסף: ניקוי הצ'אט ***
+  private clear() {
+    this.session++;
+    this.open.set(false);
+    this.busy.set(false);
+    this.messages.set([]);
+    this.approvalId.set(null);
+    this.showDraft(null);
   }
 
   toggle() {
@@ -81,12 +130,15 @@ export class ChatComponent {
   // *** שונה: נוסף onError ***
   private async handle(request: Promise<AgentReply>, onError?: () => void) {
     this.busy.set(true);
+    const session = this.session; // ***
     try {
       const res = await request;
+      if (session !== this.session) return; // *** המשתמש התחלף: התשובה לא מוצגת ***
       this.add('סוכן', res.reply);
       this.approvalId.set(res.approval_id ?? null);
       this.showDraft((res as { draft?: any }).draft ?? null);
     } catch {
+      if (session !== this.session) return; // ***
       this.add('סוכן', 'לא הצלחתי, נסו שוב.');
       onError?.(); // *** נוסף ***
     }
@@ -97,7 +149,7 @@ export class ChatComponent {
     this.draft.set(draft);
     // sandbox ב-iframe חוסם כל קוד שרץ, ולכן מותר להציג את העיצוב כמו שהוא
     this.preview.set(draft
-      ? this.sanitizer.bypassSecurityTrustHtml(`<style>${draft.css}</style>${draft.html}`)
+      ? this.sanitizer.bypassSecurityTrustHtml(roomPage(draft.html, draft.css)) // *** עם אותו רקע כמו במשחק ***
       : null);
   }
 
@@ -112,7 +164,8 @@ export class ChatComponent {
       room_number: this.rooms.roomNumber(),
       notes: this.rooms.shownNotes(),
       hints: this.rooms.shownHints(),
-      visible_ids: visible,
+      // *** נוסף: גם החפצים מהחדר שהסוכן בנה ***
+      visible_ids: [...visible, ...this.aiObjects().map(el => 'hit-ai-' + el.getAttribute('data-note'))],
     };
   }
 }

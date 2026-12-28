@@ -1,13 +1,27 @@
 <main class="admin-page" dir="rtl">
     <section class="card">
+        <div class="actions">
+            <button type="button" (click)="exit()">יציאה</button>
+            <button type="button" (click)="toHome()">למשחק</button>
+             <button type="button" (click)="showTime.set(!showTime())">שינוי זמן המשחק</button>
+        </div>
+       
+        @if (showTime()) {
         <h1>זמן המשחק</h1>
         <p>הזמן עכשיו: {{ settings.totalTimeText() }}</p>
         <label for="time">זמן חדש, בשניות:</label>
         <input id="time" type="number" min="10" max="7200" [formControl]="time">
         <button type="button" (click)="saveTime()">שמירה</button>
         <p>{{ timeMessage() }}</p>
-        <h1>ניהול משתמשים</h1>
+        }
+        <h1>ניהול משתמשים ועלויות</h1>
         <p>רשומים {{ users().length }} משתמשים</p>
+
+        <div class="totals">
+            <div><b>${{ totalCost() | number:'1.4-4' }}</b><span>עלות כוללת</span></div>
+            <div><b>{{ logs().length }}</b><span>בקשות</span></div>
+            <div><b>{{ averageSeconds() | number:'1.1-1' }}</b><span>זמן ממוצע בשניות</span></div>
+        </div>
 
         @if (errorMessage()) {
         <p class="error">{{ errorMessage() }}</p>
@@ -19,6 +33,7 @@
                     <th>שם משתמש</th>
                     <th>אימייל</th>
                     <th>סוג</th>
+                    <th>עלויות</th>
                 </tr>
             </thead>
             <tbody>
@@ -27,12 +42,41 @@
                     <td>{{ user.username }}</td>
                     <td>{{ user.email }}</td>
                     <td>{{ user.isAdmin ? 'מנהל' : 'שחקן' }}</td>
+                    <td><button type="button" class="small" (click)="showCosts(user._id)">{{ isOpen(user._id) ? 'סגירה'
+                            : 'העלויות שלו' }}</button></td>
                 </tr>
+                @if (isOpen(user._id)) {
+                <tr>
+                    <td colspan="4" class="details">
+                        <p>סך הכול: ${{ costOf(user._id) | number:'1.4-4' }}</p>
+                        <table>
+                            <tr>
+                                <th>תאריך</th>
+                                <th>פעולה</th>
+                                <th>עלות</th>
+                                <th>שניות</th>
+                                <th>מצב</th>
+                            </tr>
+                            @for (log of logsOf(user._id); track $index) {
+                            <tr>
+                                <td>{{ log.createdAt | date:'dd/MM HH:mm' }}</td>
+                                <td>{{ log.feature }}</td>
+                                <td>${{ log.cost_usd | number:'1.4-4' }}</td>
+                                <td>{{ log.latency_ms / 1000 | number:'1.1-1' }}</td>
+                                <td>{{ log.status }}</td>
+                            </tr>
+                            } @empty {
+                            <tr>
+                                <td colspan="5">אין פעולות למשתמש זה.</td>
+                            </tr>
+                            }
+                        </table>
+                    </td>
+                </tr>
+                }
                 }
             </tbody>
         </table>
 
-        <button type="button" (click)="exit()">יציאה</button>
-        <button type="button" (click)="toHome()">למשחק</button>
     </section>
 </main>

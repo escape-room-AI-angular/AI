@@ -21,15 +21,14 @@
 @if (puzzleOpen()) {
   @switch (roomService.currentRoom().puzzleType) {
     @case ('switches') {
+      <!-- *** התשובה כבר לא עוברת לרכיבי החידה *** -->
       <app-puzzle-switches-component
-        [answer]="roomService.currentRoom().puzzles"
         (solved)="onSolved()"
         (closed)="puzzleOpen.set(false)">
       </app-puzzle-switches-component>
     }
      @case('code') {
       <app-puzzle-code-component
-        [answer]="roomService.currentRoom().puzzles"
         (solved)="onSolved()"
         (closed)="puzzleOpen.set(false)">
       </app-puzzle-code-component>
@@ -56,6 +55,7 @@
       <app-ai-room-component
         [html]="roomService.currentRoom().html ?? ''"
         [css]="roomService.currentRoom().css ?? ''"
+        [notes]="roomService.currentRoom().notes"
         (note)="roomService.findNote($event)"
         (openPuzzle)="puzzleOpen.set(true)">
       </app-ai-room-component>
